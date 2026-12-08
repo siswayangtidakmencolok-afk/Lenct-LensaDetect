@@ -76,3 +76,43 @@ promo-assets/*.webm
 promo-assets/*.mp3
 promo-assets/*.wav
 frontend/public/promo-media/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node.js
+node_modules/
+.next/
+dist/
+build/
+.vercel/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large promotional media
+promo-assets/output/
+promo-assets/derived/
+promo-assets/video/
+promo-assets/*.mp4
+promo-assets/*.mpeg
+promo-assets/*.webm
+promo-assets/*.mp3
+promo-assets/*.wav
+
+frontend/public/promo-media/
+
