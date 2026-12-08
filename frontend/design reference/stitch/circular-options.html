@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#99d3af", "on-primary-fixed": "#002112", "surface-container": "#e6f0e8", "on-tertiary-container": "#f56c4f", "error-container": "#ffdad6", "surface-container-highest": "#dbe5dd", "on-secondary": "#ffffff", "on-surface-variant": "#414843", "primary-fixed": "#c5ecd2", "inverse-surface": "#29322d", "surface-container-lowest": "#ffffff", "on-primary-container": "#7a9f88", "primary": "#001f11", "on-background": "#151d19", "surface-container-high": "#e1ebe3", "outline-variant": "#c1c8c1", "on-secondary-fixed": "#002111", "surface-bright": "#f2fcf4", "inverse-primary": "#a9cfb7", "background": "#f2fcf4", "on-tertiary-fixed": "#3e0500", "secondary-container": "#b2edc7", "inverse-on-surface": "#e9f3eb", "primary-fixed-dim": "#a9cfb7", "on-error-container": "#93000a", "outline": "#727973", "surface-container-low": "#ecf6ee", "surface-variant": "#dbe5dd", "tertiary-fixed": "#ffdad3", "primary-container": "#123524", "on-primary-fixed-variant": "#2b4e3b", "tertiary": "#3b0500", "on-surface": "#151d19", "surface-tint": "#436652", "on-secondary-container": "#366d4f", "on-tertiary": "#ffffff", "on-error": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed-dim": "#ffb4a4", "on-secondary-fixed-variant": "#175035", "error": "#ba1a1a", "on-tertiary-fixed-variant": "#891e07", "surface": "#f2fcf4", "tertiary-container": "#610d00", "surface-dim": "#d2ddd5", "secondary-fixed": "#b5f0ca", "secondary": "#32694b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xl": "2.5rem", "margin": "2rem", "margin-lg": "3rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter-lg": "2rem", "space-xs": "0.25rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Playfair Display"], "headline-lg": ["Playfair Display"], "label-lg": ["Manrope"], "body-md": ["Manrope"], "display-lg": ["Playfair Display"], "headline-sm": ["Playfair Display"], "title-md": ["Manrope"], "label-sm": ["Manrope"], "body-lg": ["Manrope"], "body-sm": ["Manrope"], "display-lg-mobile": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "label-md": ["Manrope"] }, "fontSize": { "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}], "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}], "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="p-space-md flex items-center gap-space-sm"><img alt="CircuLens Chili Lens Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDkI0okb7NMn5XpILWsUNnm6zCJa4CLy0PAK5AsvXKhJWx0B5Dzi5f3FOsXzxQe8JW2dts5ezi0CU6kZof4mkwTzkJy_ecHjQVx-oTEQUA5gj2GYHaBZdMZqGLt4wXRJP2q8Ldn-hZU_hPpDTO21eiLWqGnLzQatad_5jnDjBQ_T1y21CVIyhbvPZGz73BFPET7HbJ6jiJSfHga0qYBQ5bHKMukIh3CdplTPHGAO5C9"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">CircuLens</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">CHILI AGROSYSTEM · POST-HARVEST QA</span></div></div><div class="px-space-md pb-space-sm"><button class="w-full flex items-center justify-between bg-surface-container px-space-sm py-space-xs rounded text-left hover:bg-surface-container-high transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Facility Station</span><span class="font-body-sm text-body-sm font-label-lg text-on-surface truncate">Sonora Chili Processing Unit #03</span></div><span class="material-symbols-outlined text-secondary shrink-0">expand_more</span></button></div><div class="px-space-md pt-space-xs pb-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">Inspection Workflows</span></div><nav class="flex flex-col px-space-md gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded"><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="overview" href="#">Overview</a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="batch-analysis" href="#">Batch Analysis</a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="analysis-results" href="#">Analysis Results</a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="risk-assessment" href="#">Risk Assessment</a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="circular-options" href="#">Circular Options</a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="object-detection" href="#">Object Detection</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">Records &amp; Registry</span></div><nav class="flex flex-col px-space-md gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded"><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="field-observations" href="#">Field Observations</a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="inspection-archives" href="#">Inspection Archives</a></nav></div><div class="flex flex-col p-space-md gap-space-sm"><div class="bg-surface-container p-space-sm rounded flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">System Telemetry</span><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">Optical API</span><div class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm uppercase font-semibold text-secondary">Connected</span></div></div><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">AI Engine</span><span class="font-label-sm text-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary font-semibold">Demo Mode</span></div><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">Classifier v2.4</span><div class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">Loaded</span></div></div></div><div class="flex items-center gap-space-sm pt-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCug8P8xCvxfeQoNp5hnbY-qRobWelpdHrh3x3z00g8YF-242zvw0QeSIrCIboJ_tPeiGd_yorgUzMODbQtszVnjPu6Sax_xbeSHaO1Uto7E9k5An2sgSyqovoqOuN7W_BguG4VzzoCmikycuitq0Cb8gdi7mESpyOPc6l8qOTDjaUaPn7xFIIcpswQY_FXd3IyVngx2LiJzlINUspMLV39hGQb1yN6eeo9GBJ21rY"/><div class="flex flex-col min-w-0"><span class="font-title-md text-body-sm font-semibold text-on-surface truncate">Ing. Mateo Cárdenas</span><span class="font-body-sm text-label-sm text-on-surface-variant truncate">Chief Agronomist &amp; QA Lead</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm bg-surface-container-low px-space-sm py-space-xs rounded"><span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Lot</span><span class="font-body-sm text-body-sm font-semibold text-primary">Batch #CH-2025-089</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Variety</span><span class="font-body-sm text-body-sm text-on-surface">Capsicum annuum (Serrano &amp; Birdseye)</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm uppercase font-bold text-tertiary-container">Local QA Mode</span></div><div class="flex items-center bg-surface-container-lowest px-space-sm py-space-xs rounded shadow-[0_1px_8px_rgba(0,0,0,0.04)] w-64 lg:w-96"><span class="material-symbols-outlined text-on-surface-variant mr-space-xs">search</span><input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none w-full" placeholder="Search chili lot ID, condition, or observation #..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface rounded-full transition-colors" type="button"><span class="material-symbols-outlined">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCug8P8xCvxfeQoNp5hnbY-qRobWelpdHrh3x3z00g8YF-242zvw0QeSIrCIboJ_tPeiGd_yorgUzMODbQtszVnjPu6Sax_xbeSHaO1Uto7E9k5An2sgSyqovoqOuN7W_BguG4VzzoCmikycuitq0Cb8gdi7mESpyOPc6l8qOTDjaUaPn7xFIIcpswQY_FXd3IyVngx2LiJzlINUspMLV39hGQb1yN6eeo9GBJ21rY"/></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-lg py-space-md"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Utility Context Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm mb-space-lg bg-surface-container-low p-space-md rounded shadow-sm">
+<div class="flex flex-wrap items-center gap-space-sm text-body-sm">
+<span class="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded bg-surface-container font-label-sm uppercase font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        Batch #CH-2025-089
+      </span>
+<span class="text-on-surface-variant font-label-md">•</span>
+<span class="text-on-surface-variant font-body-sm">Provenance: <strong class="text-on-surface font-semibold">Sonora Field 4B (Baja Sur Pipeline)</strong></span>
+<span class="text-on-surface-variant font-label-md">•</span>
+<span class="text-on-surface-variant font-body-sm">Gross Sort: <strong class="text-on-surface font-semibold">1,450 kg Net Load</strong></span>
+<span class="text-on-surface-variant font-label-md">•</span>
+<span class="text-on-surface-variant font-body-sm">Variety: <strong class="text-on-surface font-semibold">Serrano &amp; Bird's Eye Mix</strong></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant">Manifest State:</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm font-bold tracking-wide uppercase">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+        Circular Divergence Active
+      </span>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors" id="batch-filter-toggle" title="Toggle Batch Switcher">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</button>
+</div>
+</div>
+<!-- Editorial Headline Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl items-end">
+<div class="lg:col-span-8 flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-label-sm uppercase tracking-widest text-secondary font-bold">CircuLens Agronomic Valorization Architecture</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-label-sm uppercase tracking-wider text-tertiary font-bold">Post-Harvest QA Protocol</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-medium">
+        Circular Options &amp; Sub-Grade Produce Offtake
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+        Algorithmic diverting of non-supermarket grade chilies into specialized bio-industrial streams. Every harvested kilogram is prioritized by capsaicin concentration, moisture quotient, and microbiological stability to achieve net-zero field dump.
+      </p>
+</div>
+<!-- Micro Action Tray -->
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch lg:items-end justify-end gap-space-xs">
+<div class="bg-surface-container px-space-md py-space-sm rounded w-full flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm uppercase text-on-surface-variant font-semibold">Total Valorization Delta</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">+$420.00 <span class="font-label-md text-secondary font-semibold">USD</span></span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[28px]">trending_up</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-right">Computed against wholesale dumping write-off baseline</span>
+</div>
+</div>
+<!-- 3 Big Metric Banners (Impact Summary) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-xl">
+<!-- Metric 1: Landfill Diversion -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Landfill Avoidance Rate</span>
+<span class="p-1 rounded bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">recycling</span>
+</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">97.2%</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">Diverted</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-body-sm text-on-surface-variant pt-space-xs">
+<span>Mass Saved:</span>
+<span class="font-semibold text-on-surface">1,409 kg / 1,450 kg</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 97.2%"></div>
+</div>
+</div>
+<!-- Metric 2: Net Recovered Revenue -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Sub-Grade Revenue Yield</span>
+<span class="p-1 rounded bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">$380.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Secondary Streams</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-body-sm text-on-surface-variant pt-space-xs">
+<span>Primary Yield (#1 Fresh):</span>
+<span class="font-semibold text-primary">$2,793.60 USD</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<!-- Metric 3: Emissions Avoidance -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-fixed-dim/20 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Methane Abatement Metric</span>
+<span class="p-1 rounded bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined text-[16px]">eco</span>
+</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-secondary font-bold tracking-tight">184</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">kg CO₂e Abated</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-body-sm text-on-surface-variant pt-space-xs">
+<span>Anaerobic Offset:</span>
+<span class="font-semibold text-secondary">Zero Landfill Penalty</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+<!-- Main Split Architecture: 4 Pathways vs Batch Visual Telemetry -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Column: The 4 Pathways (8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">Triage &amp; Divergence Pathways</span>
+<span class="font-label-sm bg-surface-container px-2 py-0.5 rounded text-on-surface-variant uppercase font-bold">4 Distinct Tiers</span>
+</div>
+<span class="font-label-sm uppercase tracking-widest text-on-surface-variant">Calibrated for Capsicum annuum</span>
+</div>
+<!-- Pathway 01: Fresh Supermarket Packing -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-primary font-bold">01</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-md text-title-md text-primary font-bold">Tier-1 Direct Supermarket Fresh Packing</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-label-sm uppercase font-bold text-on-surface">Target Spec A</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prime ripe red &amp; firm green serrano/bird's eye chilies. Intact calyx, &lt;2% cosmetic skin abrasions.</span>
+</div>
+</div>
+<div class="flex items-end lg:items-center gap-space-md self-start lg:self-center">
+<div class="text-right">
+<span class="font-label-sm uppercase text-on-surface-variant block">Allocation Mass</span>
+<span class="font-title-md text-title-md text-primary font-bold tabular-nums">1,164 kg <span class="font-label-md text-secondary font-medium">(80.3%)</span></span>
+</div>
+<div class="text-right pl-space-sm">
+<span class="font-label-sm uppercase text-on-surface-variant block">Wholesale Rate</span>
+<span class="font-title-md text-title-md text-secondary font-bold tabular-nums">$2.40<span class="text-on-surface-variant font-label-sm">/kg</span></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded mt-space-xs grid grid-cols-1 sm:grid-cols-3 gap-space-sm text-body-sm">
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Biochemical Criteria</span>
+<p class="text-on-surface">Turgor pressure &gt; 420 kPa; 88% internal water ratio; Zero anthracnose spores detected.</p>
+</div>
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Downstream Logistics</span>
+<p class="text-on-surface">Chilled cold-chain crates (7°C-9°C) mapped to Walmart Fresh &amp; Calimax Distribution Hubs.</p>
+</div>
+<div class="flex flex-col justify-between">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Operational Status</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-secondary/15 text-secondary font-label-sm uppercase font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Packhouse Cold Store #02
+            </span>
+</div>
+</div>
+</div>
+<!-- Pathway 02: Industrial Hot Sauce Mash -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary-container"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-tertiary font-bold">02</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-md text-title-md text-primary font-bold">Industrial Hot Sauce Mash &amp; Fermentation Diversion</h3>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed font-label-sm uppercase font-bold text-on-tertiary-fixed">Sub-Grade Recovery</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Punctured pericarp, mechanical conveyor scuffs, sunburned skin without systemic fungal mycelium.</span>
+</div>
+</div>
+<div class="flex items-end lg:items-center gap-space-md self-start lg:self-center">
+<div class="text-right">
+<span class="font-label-sm uppercase text-on-surface-variant block">Allocation Mass</span>
+<span class="font-title-md text-title-md text-primary font-bold tabular-nums">102 kg <span class="font-label-md text-tertiary font-medium">(7.0%)</span></span>
+</div>
+<div class="text-right pl-space-sm">
+<span class="font-label-sm uppercase text-on-surface-variant block">Recovered Value</span>
+<span class="font-title-md text-title-md text-primary font-bold tabular-nums">$117.30 <span class="text-on-surface-variant font-label-sm">($1.15/kg)</span></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded mt-space-xs grid grid-cols-1 sm:grid-cols-3 gap-space-sm text-body-sm">
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Agronomic Justification</span>
+<p class="text-on-surface">Capsaicin gland (placenta) intact (&gt;22,000 SHU). Sugar levels ideal for rapid Lactobacillus starter inoculation.</p>
+</div>
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Offtake Dispatch Route</span>
+<p class="text-on-surface">Dispatched to <strong>La Costeña / Sonora Ferment Co.</strong> Tanker Drum #14 (Wet mash mill + 10% sea salt).</p>
+</div>
+<div class="flex flex-col justify-between">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Agreement State</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-secondary/15 text-secondary font-label-sm uppercase font-bold">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+              Offtake Contract Ready
+            </span>
+</div>
+</div>
+</div>
+<!-- Pathway 03: Solar Dehydrator & Chili Flakes -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-secondary font-bold">03</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-md text-title-md text-primary font-bold">Sun / Solar Dehydrator &amp; Chili Flake Milling</h3>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed font-label-sm uppercase font-bold text-on-secondary-fixed">High Margin Dry Line</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Desiccated, partially dried, wrinkled ends, or irregular color-break chilies unsuitable for crisp raw bins.</span>
+</div>
+</div>
+<div class="flex items-end lg:items-center gap-space-md self-start lg:self-center">
+<div class="text-right">
+<span class="font-label-sm uppercase text-on-surface-variant block">Allocation Mass</span>
+<span class="font-title-md text-title-md text-primary font-bold tabular-nums">142 kg <span class="font-label-md text-secondary font-medium">(9.8%)</span></span>
+</div>
+<div class="text-right pl-space-sm">
+<span class="font-label-sm uppercase text-on-surface-variant block">Recovered Value</span>
+<span class="font-title-md text-title-md text-primary font-bold tabular-nums">$262.70 <span class="text-on-surface-variant font-label-sm">($1.85/kg)</span></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded mt-space-xs grid grid-cols-1 sm:grid-cols-3 gap-space-sm text-body-sm">
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Agronomic Justification</span>
+<p class="text-on-surface">Moisture already naturally lowered to 55-65%. Optimal for rapid thermal tunnel dehydration down to &lt;10% moisture content.</p>
+</div>
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Target Commercial Product</span>
+<p class="text-on-surface">Crushed hot pepper flakes &amp; culinary spice rub for <strong>Sol Azteca Spice Mill</strong>.</p>
+</div>
+<div class="flex flex-col justify-between">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Agreement State</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-secondary/15 text-secondary font-label-sm uppercase font-bold">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+              Offtake Contract Ready
+            </span>
+</div>
+</div>
+</div>
+<!-- Pathway 04: High-Nitrogen Packhouse Bio-Compost -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-outline"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface-variant font-bold">04</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-md text-title-md text-primary font-bold">High-Nitrogen Packhouse Bio-Compost / Bokashi Digestion</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-label-sm uppercase font-bold text-on-surface-variant">Closed Loop Organic</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Soft rot pericarp, compromised fungal tissue, or unmarketable post-harvest tailings.</span>
+</div>
+</div>
+<div class="flex items-end lg:items-center gap-space-md self-start lg:self-center">
+<div class="text-right">
+<span class="font-label-sm uppercase text-on-surface-variant block">Allocation Mass</span>
+<span class="font-title-md text-title-md text-on-surface-variant font-bold tabular-nums">41 kg <span class="font-label-md text-outline font-medium">(2.8%)</span></span>
+</div>
+<div class="text-right pl-space-sm">
+<span class="font-label-sm uppercase text-on-surface-variant block">Tipping Penalty</span>
+<span class="font-title-md text-title-md text-secondary font-bold tabular-nums">$0.00 <span class="text-on-surface-variant font-label-sm">(100% Retained)</span></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded mt-space-xs grid grid-cols-1 sm:grid-cols-3 gap-space-sm text-body-sm">
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Biological Protocol</span>
+<p class="text-on-surface">High thermophilic breakdown. High capsaicin acts as a natural soil bio-fumigant against fungal nematodes when matured.</p>
+</div>
+<div>
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Recirculation Point</span>
+<p class="text-on-surface">Sonora Agricultural Nursery Zone C — Organic substrate amendment for next season seedling beds.</p>
+</div>
+<div class="flex flex-col justify-between">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold block mb-0.5">Agreement State</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest text-on-surface font-label-sm uppercase font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+              Packhouse On-Site Compost
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Telemetry, Batch Condition Breakdown & Offtake Agreements (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Sorting Chamber Viewport -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm uppercase font-bold tracking-wider text-secondary">Optical Sorting Inspection Tray</span>
+<span class="font-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">TRAY-04 FEED</span>
+</div>
+<div class="relative w-full h-48 rounded overflow-hidden bg-primary-container">
+<img class="w-full h-full object-cover opacity-85" data-alt="High angle shot of wooden sorting table filled with fresh green and red serrano chilies and bird's eye chilies being inspected at a rustic chili packing station with burlap sacks, wooden tools, and stainless scoops, documentary agronomy style with natural light and sharp botanical focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ybFLfk5Yob2_8Cmr5teSFT9kEELS96WpCpR_UvQCK0U582_ZiLSBb6PZazOOFfDKRU9-Co99tDy6Fbl5C41earQNPDRXpPn1s3Y1Uh6ZAohYdqQZafyAOqumJsihuyYPqiYmAN2ct3chwdch_URdVItsjbw5KQw6FQpkMlgiICB5bUbGf26-PlHuGKLZZQ54an4TMQvsJa8PeazcfEoQ9O56erm3TgQAYZmJ5bM"/>
+<!-- Bounding Annotations over Image -->
+<div class="absolute inset-0 p-3 flex flex-col justify-between pointer-events-none">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary/80 backdrop-blur-md text-on-primary font-label-sm uppercase tracking-wider font-semibold">
+                Serrano Batch #CH-2025-089
+              </span>
+<span class="px-2 py-0.5 rounded bg-secondary text-on-secondary font-label-sm uppercase tracking-wider font-bold">
+                99.4% Optical Scan
+              </span>
+</div>
+<!-- Micro Defect Callouts -->
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-primary-container/85 backdrop-blur-sm text-surface font-label-sm font-semibold">
+                Ripe: 61.2%
+              </span>
+<span class="px-2 py-0.5 rounded bg-surface/90 backdrop-blur-sm text-primary font-label-sm font-semibold">
+                Unripe: 19.1%
+              </span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/90 backdrop-blur-sm text-on-tertiary font-label-sm font-semibold">
+                Defect Divert: 19.7%
+              </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm pt-1">
+<span class="text-on-surface-variant">Conveyor Line Speed:</span>
+<span class="font-semibold text-on-surface tabular-nums">1.42 m/s · 45 fps Cam</span>
+</div>
+</div>
+<!-- Batch Mass Allocation Donut & Legend -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Mass Distribution Analysis</span>
+<span class="font-label-sm text-secondary font-bold">1,450 KG TOTAL</span>
+</div>
+<!-- Inline SVG Visualization: Composition Ratio Bar -->
+<div class="w-full pt-space-xs">
+<div class="h-6 w-full rounded flex overflow-hidden">
+<div class="bg-primary flex items-center justify-center text-on-primary font-label-sm font-bold tracking-tight" style="width: 80.3%" title="Fresh Packing: 80.3%">
+              80.3%
+            </div>
+<div class="bg-secondary flex items-center justify-center text-on-secondary font-label-sm font-bold" style="width: 9.8%" title="Dehydrator: 9.8%">
+              9.8%
+            </div>
+<div class="bg-tertiary-container flex items-center justify-center text-on-tertiary font-label-sm font-bold" style="width: 7.0%" title="Ferment Mash: 7.0%">
+              7%
+            </div>
+<div class="bg-surface-container-highest flex items-center justify-center text-on-surface-variant font-label-sm font-bold" style="width: 2.9%" title="Compost: 2.9%">
+</div>
+</div>
+</div>
+<!-- Metric Legend List -->
+<div class="flex flex-col gap-2 pt-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<span class="text-on-surface">Pathway 01: Tier-1 Supermarket</span>
+</div>
+<span class="font-semibold text-primary tabular-nums">1,164 kg</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<span class="text-on-surface">Pathway 03: Sun Dehydrator / Flakes</span>
+</div>
+<span class="font-semibold text-on-surface tabular-nums">142 kg</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container shrink-0"></span>
+<span class="text-on-surface">Pathway 02: Fermentation Mash</span>
+</div>
+<span class="font-semibold text-on-surface tabular-nums">102 kg</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest shrink-0"></span>
+<span class="text-on-surface">Pathway 04: Soil Bio-Compost</span>
+</div>
+<span class="font-semibold text-on-surface tabular-nums">41 kg</span>
+</div>
+</div>
+</div>
+<!-- Offtake Partner Commercial Dispatch Hub -->
+<div class="bg-surface-container-low p-space-md rounded shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_shipping</span>
+<span class="font-title-md text-title-md text-primary font-bold">Commercial Dispatch</span>
+</div>
+<span class="font-label-sm uppercase bg-surface-container-high px-2 py-0.5 rounded font-bold text-on-surface-variant">2 Offtakes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Automated agronomic recommendations mapped directly against contracted sub-tier agro-processors.
+        </p>
+<!-- Partner 1 -->
+<div class="bg-surface-container-lowest p-space-sm rounded flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-semibold text-primary">La Costeña / Sonora Ferment Co.</span>
+<span class="font-label-sm uppercase px-1.5 py-0.2 rounded bg-secondary/15 text-secondary font-bold">Contract #LC-88</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Quota Reserved:</span>
+<span class="font-semibold text-on-surface">102 kg (Mash)</span>
+</div>
+<div class="flex items-center justify-between text-label-sm text-on-surface-variant pt-1">
+<span>Pickup ETA:</span>
+<span class="text-secondary font-bold">Today, 17:30 MST</span>
+</div>
+</div>
+<!-- Partner 2 -->
+<div class="bg-surface-container-lowest p-space-sm rounded flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Sol Azteca Spice Mill</span>
+<span class="font-label-sm uppercase px-1.5 py-0.2 rounded bg-secondary/15 text-secondary font-bold">PO #SA-4091</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Quota Reserved:</span>
+<span class="font-semibold text-on-surface">142 kg (Flake Stock)</span>
+</div>
+<div class="flex items-center justify-between text-label-sm text-on-surface-variant pt-1">
+<span>Pickup ETA:</span>
+<span class="text-secondary font-bold">Tomorrow, 08:00 MST</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full mt-space-xs bg-primary hover:bg-primary-container text-on-primary py-space-sm px-space-md rounded flex items-center justify-center gap-space-xs font-label-lg font-semibold transition-all shadow-sm active:scale-[0.99]" id="dispatch-btn">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+<span>Confirm Batch Allocation &amp; Dispatch</span>
+</button>
+<!-- Feedback indicator (initially hidden) -->
+<div class="hidden p-space-sm rounded bg-secondary-container text-on-secondary-container text-body-sm flex items-center gap-2" id="dispatch-alert">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Dispatch manifests generated &amp; transmitted to ERP!</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Agronomic Validation & QA Standards Reference -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">Agronomic Specification &amp; Safety Compliance</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thresholds required to authenticate diversion from landfill into human food vs compost streams.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm font-semibold flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+          Export Audit Manifest (PDF)
+        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-body-sm border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-md uppercase tracking-wider">
+<th class="py-space-sm px-space-sm font-bold">Pathway ID</th>
+<th class="py-space-sm px-space-sm font-bold">Produce Condition Tag</th>
+<th class="py-space-sm px-space-sm font-bold">Capsaicin Threshold</th>
+<th class="py-space-sm px-space-sm font-bold">Max Moisture Allowed</th>
+<th class="py-space-sm px-space-sm font-bold">Microbiological Safety Barrier</th>
+<th class="py-space-sm px-space-sm font-bold text-right">Batch Allocation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-sm font-bold text-primary">P-01 (Fresh Supermarket)</td>
+<td class="py-space-sm px-space-sm"><span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-semibold font-label-sm">Ripe / Firm Unripe</span></td>
+<td class="py-space-sm px-space-sm">18,000 - 24,000 SHU</td>
+<td class="py-space-sm px-space-sm">&gt; 86% Relative Water</td>
+<td class="py-space-sm px-space-sm text-on-surface">Zero mold, calyx green, no mechanical punctures</td>
+<td class="py-space-sm px-space-sm font-semibold text-primary text-right tabular-nums">1,164 kg</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-sm font-bold text-tertiary">P-02 (Industrial Ferment)</td>
+<td class="py-space-sm px-space-sm"><span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold font-label-sm">Skin Damaged / Scuffed</span></td>
+<td class="py-space-sm px-space-sm">&gt; 20,000 SHU</td>
+<td class="py-space-sm px-space-sm">75% - 85% Water</td>
+<td class="py-space-sm px-space-sm text-on-surface">Safe under 10% Saline anaerobic fermentation drop to pH &lt; 3.6</td>
+<td class="py-space-sm px-space-sm font-semibold text-tertiary text-right tabular-nums">102 kg</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-sm font-bold text-secondary">P-03 (Dehydrator Milling)</td>
+<td class="py-space-sm px-space-sm"><span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-semibold font-label-sm">Partially Dried / Color-Break</span></td>
+<td class="py-space-sm px-space-sm">&gt; 22,000 SHU</td>
+<td class="py-space-sm px-space-sm">&lt; 65% Pre-Dehydration</td>
+<td class="py-space-sm px-space-sm text-on-surface">Aflatoxin negative, hot air dehydration dry down to &lt; 10% moisture</td>
+<td class="py-space-sm px-space-sm font-semibold text-secondary text-right tabular-nums">142 kg</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-sm font-bold text-on-surface-variant">P-04 (Packhouse Compost)</td>
+<td class="py-space-sm px-space-sm"><span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-semibold font-label-sm">Soft Rot / Pericarp Breakdown</span></td>
+<td class="py-space-sm px-space-sm">Variable</td>
+<td class="py-space-sm px-space-sm">N/A (Any Moisture)</td>
+<td class="py-space-sm px-space-sm text-on-surface">High-temperature thermophilic Bokashi pile kills pathogens &gt; 55°C</td>
+<td class="py-space-sm px-space-sm font-semibold text-on-surface text-right tabular-nums">41 kg</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Interactive Empty-State / Alternative Batch Toggle Panel (Hidden by default, togglable) -->
+<div class="hidden fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm flex items-center justify-center p-space-md" id="batch-switcher-modal">
+<div class="bg-surface-container-lowest max-w-lg w-full rounded p-space-lg shadow-xl relative">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Select Active Chili Lot</h3>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant" id="close-switcher-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+        Switch batch telemetry to observe circular pathway recalculations across varying quality profiles.
+      </p>
+<div class="flex flex-col gap-space-sm">
+<button class="p-space-sm rounded bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between transition-colors border-l-4 border-secondary">
+<div class="flex flex-col">
+<span class="font-body-sm font-bold text-primary">Batch #CH-2025-089 (Active)</span>
+<span class="font-label-sm text-on-surface-variant">Sonora Field 4B · 1,450 kg · 80.3% Prime Grade</span>
+</div>
+<span class="material-symbols-outlined text-secondary">check</span>
+</button>
+<button class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container-low text-left flex items-center justify-between transition-colors">
+<div class="flex flex-col">
+<span class="font-body-sm font-bold text-primary">Batch #CH-2025-090</span>
+<span class="font-label-sm text-on-surface-variant">Culiacán Rain Harvest · 2,100 kg · High Desiccation</span>
+</div>
+<span class="font-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">In Transit</span>
+</button>
+<button class="p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container-low text-left flex items-center justify-between transition-colors">
+<div class="flex flex-col">
+<span class="font-body-sm font-bold text-primary">Batch #CH-2025-091</span>
+<span class="font-label-sm text-on-surface-variant">Baja Valley Greenhouse · 980 kg · Awaiting QA</span>
+</div>
+<span class="font-label-sm uppercase px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-bold">Unsorted</span>
+</button>
+</div>
+<div class="mt-space-md pt-space-sm flex justify-end">
+<button class="px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md font-semibold" id="close-modal-footer">
+          Close Registry
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Micro-interaction: Dispatch Confirmation Trigger
+    const dispatchBtn = document.getElementById('dispatch-btn');
+    const dispatchAlert = document.getElementById('dispatch-alert');
+    if (dispatchBtn && dispatchAlert) {
+      dispatchBtn.addEventListener('click', function() {
+        dispatchBtn.disabled = true;
+        dispatchBtn.classList.add('opacity-75');
+        dispatchBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>Transmitting Work Orders...</span>';
+        
+        setTimeout(function() {
+          dispatchBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span><span>Work Orders Dispatched</span>';
+          dispatchBtn.classList.remove('bg-primary', 'hover:bg-primary-container');
+          dispatchBtn.classList.add('bg-secondary', 'cursor-default');
+          dispatchAlert.classList.remove('hidden');
+        }, 1100);
+      });
+    }
+
+    // Micro-interaction: Batch Switcher Modal Toggle
+    const switcherToggle = document.getElementById('batch-filter-toggle');
+    const switcherModal = document.getElementById('batch-switcher-modal');
+    const closeSwitcherBtn = document.getElementById('close-switcher-btn');
+    const closeModalFooter = document.getElementById('close-modal-footer');
+
+    function toggleModal() {
+      if (switcherModal) {
+        switcherModal.classList.toggle('hidden');
+      }
+    }
+
+    if (switcherToggle) switcherToggle.addEventListener('click', toggleModal);
+    if (closeSwitcherBtn) closeSwitcherBtn.addEventListener('click', toggleModal);
+    if (closeModalFooter) closeModalFooter.addEventListener('click', toggleModal);
+  })();
+</script></main></div></body></html>

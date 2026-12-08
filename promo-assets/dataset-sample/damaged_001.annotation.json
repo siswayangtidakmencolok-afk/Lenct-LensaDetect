@@ -1,0 +1,71 @@
+{
+  "purpose": "Promo animation sample. Copied read-only from the CircuLens CVAT dataset; the main dataset was not modified.",
+  "source_image": "data/cvat/images/damaged_001__new_mexico_green_chile_damaged_IMG_20220916_075904.jpg",
+  "source_annotations": "data/cvat/annotations/instances_train.json",
+  "image": {
+    "id": 1,
+    "file_name": "damaged_001__new_mexico_green_chile_damaged_IMG_20220916_075904.jpg",
+    "width": 256,
+    "height": 256,
+    "sha256": "9a22228421edff644d3f8fbb0a17e68ec3499b54237d0ebe7d5d8a0e3f45ee70"
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "damaged",
+      "supercategory": ""
+    },
+    {
+      "id": 2,
+      "name": "dried",
+      "supercategory": ""
+    },
+    {
+      "id": 3,
+      "name": "ripe",
+      "supercategory": ""
+    },
+    {
+      "id": 4,
+      "name": "old",
+      "supercategory": ""
+    },
+    {
+      "id": 5,
+      "name": "unripe",
+      "supercategory": ""
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 29547.672,
+      "bbox": [
+        0.0,
+        79.5,
+        238.48,
+        123.9
+      ],
+      "iscrowd": 0,
+      "attributes": {
+        "occluded": false,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "annotation_id": 1,
+    "class": "damaged",
+    "bbox_format": "COCO [x, y, width, height] in pixels, top-left origin",
+    "bbox": [
+      0.0,
+      79.5,
+      238.48,
+      123.9
+    ],
+    "rotation_deg": 0.0
+  }
+}

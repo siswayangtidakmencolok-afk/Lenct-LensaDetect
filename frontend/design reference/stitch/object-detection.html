@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#99d3af", "on-primary-fixed": "#002112", "surface-container": "#e6f0e8", "on-tertiary-container": "#f56c4f", "error-container": "#ffdad6", "surface-container-highest": "#dbe5dd", "on-secondary": "#ffffff", "on-surface-variant": "#414843", "primary-fixed": "#c5ecd2", "inverse-surface": "#29322d", "surface-container-lowest": "#ffffff", "on-primary-container": "#7a9f88", "primary": "#001f11", "on-background": "#151d19", "surface-container-high": "#e1ebe3", "outline-variant": "#c1c8c1", "on-secondary-fixed": "#002111", "surface-bright": "#f2fcf4", "inverse-primary": "#a9cfb7", "background": "#f2fcf4", "on-tertiary-fixed": "#3e0500", "secondary-container": "#b2edc7", "inverse-on-surface": "#e9f3eb", "primary-fixed-dim": "#a9cfb7", "on-error-container": "#93000a", "outline": "#727973", "surface-container-low": "#ecf6ee", "surface-variant": "#dbe5dd", "tertiary-fixed": "#ffdad3", "primary-container": "#123524", "on-primary-fixed-variant": "#2b4e3b", "tertiary": "#3b0500", "on-surface": "#151d19", "surface-tint": "#436652", "on-secondary-container": "#366d4f", "on-tertiary": "#ffffff", "on-error": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed-dim": "#ffb4a4", "on-secondary-fixed-variant": "#175035", "error": "#ba1a1a", "on-tertiary-fixed-variant": "#891e07", "surface": "#f2fcf4", "tertiary-container": "#610d00", "surface-dim": "#d2ddd5", "secondary-fixed": "#b5f0ca", "secondary": "#32694b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xl": "2.5rem", "margin": "2rem", "margin-lg": "3rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter-lg": "2rem", "space-xs": "0.25rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Playfair Display"], "headline-lg": ["Playfair Display"], "label-lg": ["Manrope"], "body-md": ["Manrope"], "display-lg": ["Playfair Display"], "headline-sm": ["Playfair Display"], "title-md": ["Manrope"], "label-sm": ["Manrope"], "body-lg": ["Manrope"], "body-sm": ["Manrope"], "display-lg-mobile": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "label-md": ["Manrope"] }, "fontSize": { "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}], "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}], "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="p-space-md flex items-center gap-space-sm"><img alt="CircuLens Chili Lens Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDkI0okb7NMn5XpILWsUNnm6zCJa4CLy0PAK5AsvXKhJWx0B5Dzi5f3FOsXzxQe8JW2dts5ezi0CU6kZof4mkwTzkJy_ecHjQVx-oTEQUA5gj2GYHaBZdMZqGLt4wXRJP2q8Ldn-hZU_hPpDTO21eiLWqGnLzQatad_5jnDjBQ_T1y21CVIyhbvPZGz73BFPET7HbJ6jiJSfHga0qYBQ5bHKMukIh3CdplTPHGAO5C9"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">CircuLens</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">CHILI AGROSYSTEM · POST-HARVEST QA</span></div></div><div class="px-space-md pb-space-sm"><button class="w-full flex items-center justify-between bg-surface-container px-space-sm py-space-xs rounded text-left hover:bg-surface-container-high transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Facility Station</span><span class="font-body-sm text-body-sm font-label-lg text-on-surface truncate">Sonora Chili Processing Unit #03</span></div><span class="material-symbols-outlined text-secondary shrink-0">expand_more</span></button></div><div class="px-space-md pt-space-xs pb-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">Inspection Workflows</span></div><nav class="flex flex-col px-space-md gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded"><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="overview" href="#"><span>Overview</span></a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="batch-analysis" href="#"><span>Batch Analysis</span></a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="analysis-results" href="#"><span>Analysis Results</span></a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="risk-assessment" href="#"><span>Risk Assessment</span></a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="circular-options" href="#"><span>Circular Options</span></a><a class="flex items-center px-space-sm py-space-xs bg-primary-container text-on-primary font-bold rounded transition-all font-body-md text-body-md" data-path="object-detection" href="#"><span>Object Detection</span></a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">Records &amp; Registry</span></div><nav class="flex flex-col px-space-md gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded"><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="field-observations" href="#"><span>Field Observations</span></a><a class="flex items-center px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="inspection-archives" href="#"><span>Inspection Archives</span></a></nav></div><div class="flex flex-col p-space-md gap-space-sm"><div class="bg-surface-container p-space-sm rounded flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">System Telemetry</span><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">Optical API</span><div class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm uppercase font-semibold text-secondary">Connected</span></div></div><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">AI Engine</span><span class="font-label-sm text-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary font-semibold">Demo Mode</span></div><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">Classifier v2.4</span><div class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">Loaded</span></div></div></div><div class="flex items-center gap-space-sm pt-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCug8P8xCvxfeQoNp5hnbY-qRobWelpdHrh3x3z00g8YF-242zvw0QeSIrCIboJ_tPeiGd_yorgUzMODbQtszVnjPu6Sax_xbeSHaO1Uto7E9k5An2sgSyqovoqOuN7W_BguG4VzzoCmikycuitq0Cb8gdi7mESpyOPc6l8qOTDjaUaPn7xFIIcpswQY_FXd3IyVngx2LiJzlINUspMLV39hGQb1yN6eeo9GBJ21rY"/><div class="flex flex-col min-w-0"><span class="font-title-md text-body-sm font-semibold text-on-surface truncate">Ing. Mateo Cárdenas</span><span class="font-body-sm text-label-sm text-on-surface-variant truncate">Chief Agronomist &amp; QA Lead</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm bg-surface-container-low px-space-sm py-space-xs rounded"><span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Lot</span><span class="font-body-sm text-body-sm font-semibold text-primary">Batch #CH-2025-089</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Variety</span><span class="font-body-sm text-body-sm text-on-surface">Capsicum annuum (Serrano &amp; Birdseye)</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm uppercase font-bold text-tertiary-container">Local QA Mode</span></div><div class="flex items-center bg-surface-container-lowest px-space-sm py-space-xs rounded shadow-[0_1px_8px_rgba(0,0,0,0.04)] w-64 lg:w-96"><span class="material-symbols-outlined text-on-surface-variant mr-space-xs">search</span><input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none w-full" placeholder="Search chili lot ID, condition, or observation #..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface rounded-full transition-colors" type="button"><span class="material-symbols-outlined">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCug8P8xCvxfeQoNp5hnbY-qRobWelpdHrh3x3z00g8YF-242zvw0QeSIrCIboJ_tPeiGd_yorgUzMODbQtszVnjPu6Sax_xbeSHaO1Uto7E9k5An2sgSyqovoqOuN7W_BguG4VzzoCmikycuitq0Cb8gdi7mESpyOPc6l8qOTDjaUaPn7xFIIcpswQY_FXd3IyVngx2LiJzlINUspMLV39hGQb1yN6eeo9GBJ21rY"/></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-lg py-space-md"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Breadcrumb & Live Rig Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-secondary font-label-sm uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span>Computer Vision Workspace</span>
+<span class="text-outline-variant">•</span>
+<span>Optical Rig #02 (Conveyor Sorting Bench)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Chili Specimen Object Detection &amp; Localization</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl mt-1">
+        Real-time edge neural inference for <em class="italic font-headline-sm text-body-md text-on-surface">Capsicum annuum</em> classification, bounding-box localization, and visual pathology grading across continuous packhouse conveyor feeds.
+      </p>
+</div>
+<!-- Right Quick Telemetry Chips & Navigation Action -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<a class="flex items-center gap-1.5 px-space-md py-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm transition-colors shadow-sm" data-path="batch-analysis" href="#">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span>Return to Batch Analysis</span>
+</a>
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded bg-primary-container text-on-primary font-title-md text-body-sm shadow-md hover:bg-primary transition-all" id="stream-toggle-btn" type="button">
+<span class="material-symbols-outlined text-base" id="stream-icon">pause</span>
+<span id="stream-label">Pause Stream</span>
+</button>
+</div>
+</div>
+<!-- Operational Status Bar -->
+<div class="w-full bg-surface-container-low p-space-sm rounded-lg mb-space-lg flex flex-wrap items-center justify-between gap-space-md shadow-sm">
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+<span class="w-2 h-2 rounded-full bg-secondary -ml-3.5"></span>
+<span class="font-label-sm uppercase text-secondary font-bold">Pipeline Active</span>
+</div>
+<div class="h-4 w-px bg-outline-variant hidden md:block"></div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold">Model:</span>
+<span class="font-mono font-semibold text-primary">YOLO-Chili-v4.2-Edge</span>
+</div>
+<div class="h-4 w-px bg-outline-variant hidden md:block"></div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold">Inference Latency:</span>
+<span class="font-mono font-semibold text-secondary">28ms</span>
+<span class="font-label-sm text-on-surface-variant">(Local NPU)</span>
+</div>
+<div class="h-4 w-px bg-outline-variant hidden md:block"></div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold">Stream:</span>
+<span class="font-label-sm bg-surface-container px-2 py-0.5 rounded font-mono font-semibold text-on-surface">1080p @ 60 FPS RGB-NIR</span>
+</div>
+</div>
+<!-- Mode Badge -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm uppercase tracking-wider px-2 py-1 rounded bg-surface-container-highest text-tertiary font-bold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        DEMO MODE · Synthetic Calibration Weights
+      </span>
+</div>
+</div>
+<!-- Main Split Interactive Workspace -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT 7-COL (Viewport & Viewport HUD) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<!-- Primary Viewport Card -->
+<div class="relative w-full rounded-xl overflow-hidden bg-primary shadow-xl group select-none">
+<!-- Live Detection Frame (Chili Inspection Conveyor Desk) -->
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-primary-container" id="optical-viewport">
+<img alt="Conveyor bench with fresh green Serrano and bright red chilies being graded" class="w-full h-full object-cover transition-transform duration-700" id="viewport-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTuH8NigPOy986ZRryZCExZmCB6L_xMEdQvRI6u5hp4mxHH5OGxtCznvCaf-lnNvXWC0P5rIJuo8-S-RQkw--VHHBZLh6ZijmEGOpmDPqQD6VzmdFN9mNBryHM2T02VIDCWk8vdY1tYzb8ZL7BX6akPc8SlObxKkhp0rxMAVLQTroD5gUBYSbSnWHllIoQWZBCecyVdJAfAQL5ndRdHwCt_W1rpBYCzqIaGhUp7bE"/>
+<!-- Ambient Synthetic Scanlines Effect for Technical Polish -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none opacity-40"></div>
+<!-- Laboratory Grid & Reticle Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="60" id="lab-grid" patternunits="userSpaceOnUse" width="60">
+<path d="M 60 0 L 0 0 0 60" fill="none" stroke="#f2fcf4" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#lab-grid)" height="100%" width="100%"></rect>
+<!-- Central Optics Alignment Crosshairs -->
+<circle cx="50%" cy="50%" fill="none" r="48" stroke="#f2fcf4" stroke-dasharray="4 4" stroke-width="1"></circle>
+<line stroke="#f2fcf4" stroke-dasharray="6 6" stroke-width="0.5" x1="50%" x2="50%" y1="0" y2="100%"></line>
+<line stroke="#f2fcf4" stroke-dasharray="6 6" stroke-width="0.5" x1="0" x2="100%" y1="50%" y2="50%"></line>
+</svg>
+<!-- Precision 10mm Visual Caliper Scale (Bottom-Left Corner) -->
+<div class="absolute bottom-4 left-4 z-20 flex flex-col gap-0.5 bg-primary-container/85 backdrop-blur-md px-2.5 py-1.5 rounded text-surface">
+<div class="flex items-center justify-between text-[9px] font-mono tracking-widest text-on-primary-container">
+<span>0mm</span>
+<span>10mm</span>
+</div>
+<div class="w-24 h-1.5 bg-surface/40 flex items-center justify-between px-0.5">
+<span class="w-0.5 h-full bg-surface"></span>
+<span class="w-0.5 h-2/3 bg-surface/60"></span>
+<span class="w-0.5 h-full bg-surface"></span>
+</div>
+<span class="font-label-sm text-[8px] uppercase tracking-wider text-inverse-primary text-center">Optic Rig Caliper Metric</span>
+</div>
+<!-- Real-Time Chili Bounding Boxes Layer -->
+<div class="absolute inset-0 z-10 pointer-events-none transition-opacity duration-300" id="detection-boxes-layer">
+<!-- Box #01: Ripe Serrano (Deep Crimson) -->
+<div class="absolute left-[38%] top-[24%] w-[24%] h-[26%] border-2 border-red-500 rounded bg-red-500/10 pointer-events-auto transition-transform hover:scale-[1.02] cursor-pointer group/box">
+<div class="absolute -top-7 left-0 bg-tertiary-container/95 text-on-tertiary backdrop-blur-md px-2 py-0.5 rounded font-mono text-[10px] whitespace-nowrap shadow flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+<span class="font-bold">#01 Ripe</span>
+<span class="text-white/60">•</span>
+<span>96.4%</span>
+<span class="text-white/60">•</span>
+<span>82mm</span>
+<span class="text-white/60">•</span>
+<span class="text-red-200">Firm</span>
+</div>
+<div class="absolute bottom-1 right-1 opacity-0 group-hover/box:opacity-100 transition-opacity bg-primary-container/90 text-on-primary px-1.5 py-0.5 rounded text-[9px] font-mono">
+                X:342 Y:180
+              </div>
+</div>
+<!-- Box #02: Unripe Serrano (Vibrant Green) -->
+<div class="absolute left-[12%] top-[34%] w-[22%] h-[32%] border-2 border-emerald-500 rounded bg-emerald-500/10 pointer-events-auto transition-transform hover:scale-[1.02] cursor-pointer group/box">
+<div class="absolute -top-7 left-0 bg-primary-container/95 text-on-primary backdrop-blur-md px-2 py-0.5 rounded font-mono text-[10px] whitespace-nowrap shadow flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span class="font-bold">#02 Unripe</span>
+<span class="text-white/60">•</span>
+<span>94.1%</span>
+<span class="text-white/60">•</span>
+<span>76mm</span>
+<span class="text-white/60">•</span>
+<span class="text-emerald-200">Calyx Intact</span>
+</div>
+<div class="absolute bottom-1 right-1 opacity-0 group-hover/box:opacity-100 transition-opacity bg-primary-container/90 text-on-primary px-1.5 py-0.5 rounded text-[9px] font-mono">
+                X:112 Y:290
+              </div>
+</div>
+<!-- Box #03: Damaged / Anthracnose Lesion (Terracotta Alert) -->
+<div class="absolute left-[42%] top-[62%] w-[26%] h-[28%] border-2 border-amber-600 rounded bg-amber-600/15 pointer-events-auto transition-transform hover:scale-[1.02] cursor-pointer group/box ring-2 ring-amber-500/30">
+<div class="absolute -top-7 left-0 bg-tertiary/95 text-on-tertiary backdrop-blur-md px-2 py-0.5 rounded font-mono text-[10px] whitespace-nowrap shadow flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-on-tertiary-container animate-pulse">warning</span>
+<span class="font-bold text-on-tertiary-container">#03 Damaged</span>
+<span class="text-white/60">•</span>
+<span>88.7%</span>
+<span class="text-white/60">•</span>
+<span class="text-amber-200">Colletotrichum 4.2mm²</span>
+</div>
+<div class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-mono text-[9px] font-bold">
+                FLAGGED
+              </div>
+</div>
+<!-- Box #04: Dried / Desiccated Bird's Eye (Warm Rust) -->
+<div class="absolute left-[68%] top-[16%] w-[20%] h-[25%] border-2 border-orange-500 rounded bg-orange-500/10 pointer-events-auto transition-transform hover:scale-[1.02] cursor-pointer group/box">
+<div class="absolute -top-7 left-0 bg-tertiary-container/95 text-on-tertiary backdrop-blur-md px-2 py-0.5 rounded font-mono text-[10px] whitespace-nowrap shadow flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+<span class="font-bold">#04 Dried</span>
+<span class="text-white/60">•</span>
+<span>91.2%</span>
+<span class="text-white/60">•</span>
+<span class="text-orange-200">Pericarp Shriveled</span>
+</div>
+</div>
+<!-- Box #05: Old / Senescent Pericarp (Olive Amber) -->
+<div class="absolute left-[70%] top-[48%] w-[24%] h-[30%] border-2 border-yellow-600 rounded bg-yellow-600/10 pointer-events-auto transition-transform hover:scale-[1.02] cursor-pointer group/box">
+<div class="absolute -top-7 left-0 bg-primary/95 text-on-primary backdrop-blur-md px-2 py-0.5 rounded font-mono text-[10px] whitespace-nowrap shadow flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+<span class="font-bold">#05 Old</span>
+<span class="text-white/60">•</span>
+<span>82.5%</span>
+<span class="text-white/60">•</span>
+<span class="text-yellow-200">Softening Warning</span>
+</div>
+</div>
+<!-- Box #06: Prime Ripe Cluster (Vibrant Crimson) -->
+<div class="absolute left-[16%] top-[70%] w-[22%] h-[24%] border-2 border-rose-500 rounded bg-rose-500/10 pointer-events-auto transition-transform hover:scale-[1.02] cursor-pointer group/box">
+<div class="absolute -top-7 left-0 bg-tertiary-container/95 text-on-tertiary backdrop-blur-md px-2 py-0.5 rounded font-mono text-[10px] whitespace-nowrap shadow flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+<span class="font-bold">#06 Ripe</span>
+<span class="text-white/60">•</span>
+<span>97.8%</span>
+<span class="text-white/60">•</span>
+<span class="text-rose-200">Export Prime</span>
+</div>
+</div>
+</div>
+<!-- Empty Tray / Lens Occlusion Mock State Overlay (Hidden by Default) -->
+<div class="hidden absolute inset-0 bg-surface/95 backdrop-blur-md z-30 flex-col items-center justify-center p-space-lg text-center" id="empty-tray-overlay">
+<span class="material-symbols-outlined text-outline text-5xl mb-space-sm">browse_activity</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Zero Chili Specimens Detected</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-md">
+              The optical conveyor bench appears cleared or Chili presence is below the 120 px² minimum bounding threshold.
+            </p>
+<button class="px-space-md py-2 bg-primary text-on-primary rounded font-title-md text-body-sm shadow" onclick="toggleSimulatedState('active')" type="button">
+              Reset Conveyor Stream
+            </button>
+</div>
+<!-- Out of Focus Mock State Overlay (Hidden by Default) -->
+<div class="hidden absolute inset-0 bg-primary/80 backdrop-blur-xl z-30 flex-col items-center justify-center p-space-lg text-center text-on-primary" id="blur-warning-overlay">
+<span class="material-symbols-outlined text-error text-5xl mb-space-sm">lens_blur</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mb-1">Optical Stream Out of Focus</h3>
+<p class="font-body-md text-body-md text-inverse-on-surface max-w-md mb-space-md">
+              Focal distance variance exceeds ±35mm. Automatic depth auto-focusing on actuator #02 failed to calibrate contrast planes.
+            </p>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 bg-surface text-primary rounded font-title-md text-body-sm shadow" onclick="toggleSimulatedState('active')" type="button">
+                Re-calibrate Lens Actuator
+              </button>
+</div>
+</div>
+<!-- Camera Offline Mock State Overlay (Hidden by Default) -->
+<div class="hidden absolute inset-0 bg-inverse-surface z-30 flex-col items-center justify-center p-space-lg text-center text-inverse-on-surface" id="offline-overlay">
+<span class="material-symbols-outlined text-outline text-5xl mb-space-sm">videocam_off</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface mb-1">Optical Camera Offline</h3>
+<p class="font-body-md text-body-md text-outline-variant max-w-md mb-space-md">
+              Ethernet/IP stream lost on Rig #02 (192.168.10.42). Check hardware PoE connection and gigabit switch link.
+            </p>
+<button class="px-space-md py-2 bg-secondary text-on-secondary rounded font-title-md text-body-sm shadow" onclick="toggleSimulatedState('active')" type="button">
+              Retry Handshake
+            </button>
+</div>
+<!-- Viewport HUD Overlay Controls (Top Bar) -->
+<div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+<!-- Rig Source Badge -->
+<div class="pointer-events-auto flex items-center gap-2 bg-primary-container/85 backdrop-blur-md px-3 py-1.5 rounded-lg text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-base text-secondary-fixed">photo_camera</span>
+<span class="font-mono text-body-sm font-semibold">CAM-RIG-02-NORTH</span>
+<span class="text-outline-variant">•</span>
+<span class="font-mono text-label-sm text-secondary-fixed">RGB-VIS</span>
+</div>
+<!-- Display Overlay Toggles -->
+<div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-primary/90 backdrop-blur-md p-1 rounded-lg shadow-sm">
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors bg-surface-container-low text-primary font-bold" id="toggle-boxes" onclick="toggleBoxesLayer()" type="button">
+                Bounding Boxes
+              </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors bg-surface-container-low text-primary font-bold" id="toggle-labels" onclick="toggleLabels()" type="button">
+                Labels &amp; Conf
+              </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface" id="toggle-heatmap" onclick="toggleHeatmapFilter()" type="button">
+                Chlorophyll Heatmap
+              </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface" id="toggle-nir" onclick="toggleNIRFilter()" type="button">
+                NIR False Color
+              </button>
+</div>
+</div>
+</div>
+<!-- Viewport Bottom Control & Lens Hardware Tray -->
+<div class="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-body-sm shadow-sm transition-all" onclick="captureFrame()" type="button">
+<span class="material-symbols-outlined text-base text-primary">camera</span>
+<span>Capture Active Frame</span>
+</button>
+<label class="flex items-center gap-1.5 px-space-sm py-2 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-body-sm shadow-sm transition-all cursor-pointer">
+<span class="material-symbols-outlined text-base text-secondary">upload_file</span>
+<span>Upload Local Image</span>
+<input accept="image/*" class="hidden" onchange="handleImageUpload(event)" type="file"/>
+</label>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-body-sm shadow-sm transition-all" onclick="triggerReinfer()" type="button">
+<span class="material-symbols-outlined text-base text-secondary" id="reinfer-icon">sync</span>
+<span>Re-infer</span>
+</button>
+</div>
+<!-- Hardware Telemetry String -->
+<div class="hidden lg:flex items-center gap-space-md font-mono text-[11px] text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="text-outline">Dist:</span>
+<span class="font-semibold text-on-surface">450mm</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-outline">Exp:</span>
+<span class="font-semibold text-on-surface">1/800s</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-outline">WB:</span>
+<span class="font-semibold text-on-surface">5200K Daylight</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-outline">Aperture:</span>
+<span class="font-semibold text-on-surface">f/2.8</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Edge Case Simulation Control Bar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Hardware &amp; Stream Test Rig</span>
+<span class="font-body-sm text-body-sm text-on-surface">Simulate packhouse optical fault conditions to verify neural error handling:</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container p-1 rounded-lg">
+<button class="px-3 py-1.5 rounded font-label-sm uppercase font-bold text-label-sm bg-primary-container text-on-primary shadow-sm transition-all" id="sim-btn-active" onclick="toggleSimulatedState('active')" type="button">
+            Live Stream
+          </button>
+<button class="px-3 py-1.5 rounded font-label-sm uppercase font-bold text-label-sm text-on-surface hover:bg-surface-container-high transition-all" id="sim-btn-empty" onclick="toggleSimulatedState('empty')" type="button">
+            Empty Tray
+          </button>
+<button class="px-3 py-1.5 rounded font-label-sm uppercase font-bold text-label-sm text-on-surface hover:bg-surface-container-high transition-all" id="sim-btn-blur" onclick="toggleSimulatedState('blur')" type="button">
+            Focal Blur
+          </button>
+<button class="px-3 py-1.5 rounded font-label-sm uppercase font-bold text-label-sm text-on-surface hover:bg-surface-container-high transition-all" id="sim-btn-offline" onclick="toggleSimulatedState('offline')" type="button">
+            Cam Offline
+          </button>
+</div>
+</div>
+</div>
+<!-- RIGHT 4-COL (Telemetry, Class Breakdown, Sliders, Specimen Log) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Primary Summary Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<!-- Detected Specimens Top Stat -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Active Field of View</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-display-lg text-display-lg text-primary leading-none" id="total-count-display">18</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-normal">Chilies</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Serrano &amp; Bird's Eye varieties</span>
+</div>
+<div class="flex flex-col items-end text-right">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Mean Confidence</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-title-md text-headline-sm text-secondary font-bold font-mono">92.4%</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Offline Synth Weights</span>
+</div>
+</div>
+<!-- Five Class Breakdown Chips Grid -->
+<div class="grid grid-cols-5 gap-1.5 pt-1">
+<!-- Ripe -->
+<div class="flex flex-col items-center justify-center p-2 rounded bg-tertiary-fixed/40 text-center">
+<span class="font-label-sm uppercase text-[9px] text-tertiary font-bold">Ripe</span>
+<span class="font-mono font-bold text-body-lg text-tertiary leading-tight mt-0.5">10</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">55.5%</span>
+</div>
+<!-- Unripe -->
+<div class="flex flex-col items-center justify-center p-2 rounded bg-secondary-fixed/50 text-center">
+<span class="font-label-sm uppercase text-[9px] text-secondary font-bold">Unripe</span>
+<span class="font-mono font-bold text-body-lg text-secondary leading-tight mt-0.5">4</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">22.2%</span>
+</div>
+<!-- Damaged -->
+<div class="flex flex-col items-center justify-center p-2 rounded bg-error-container/60 text-center">
+<span class="font-label-sm uppercase text-[9px] text-on-error-container font-bold">Damaged</span>
+<span class="font-mono font-bold text-body-lg text-error leading-tight mt-0.5">2</span>
+<span class="font-label-sm text-[9px] text-on-error-container">11.1%</span>
+</div>
+<!-- Dried -->
+<div class="flex flex-col items-center justify-center p-2 rounded bg-surface-container-high text-center">
+<span class="font-label-sm uppercase text-[9px] text-tertiary-container font-bold">Dried</span>
+<span class="font-mono font-bold text-body-lg text-tertiary-container leading-tight mt-0.5">1</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">5.6%</span>
+</div>
+<!-- Old -->
+<div class="flex flex-col items-center justify-center p-2 rounded bg-surface-container text-center">
+<span class="font-label-sm uppercase text-[9px] text-on-surface font-bold">Old</span>
+<span class="font-mono font-bold text-body-lg text-on-surface leading-tight mt-0.5">1</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">5.6%</span>
+</div>
+</div>
+<!-- Detection Filter & Confidence Threshold Sliders -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-sm uppercase text-on-surface-variant font-bold" for="conf-slider">Min Confidence Score</label>
+<span class="font-mono font-bold text-body-sm text-primary" id="conf-val">≥ 75%</span>
+</div>
+<input class="w-full accent-secondary h-1.5 bg-surface-container-high rounded cursor-pointer" id="conf-slider" max="99" min="50" oninput="document.getElementById('conf-val').innerText = '≥ ' + this.value + '%'" type="range" value="75"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-sm uppercase text-on-surface-variant font-bold" for="nms-slider">NMS IoU Overlap Suppress</label>
+<span class="font-mono font-bold text-body-sm text-primary" id="nms-val">0.45</span>
+</div>
+<input class="w-full accent-secondary h-1.5 bg-surface-container-high rounded cursor-pointer" id="nms-slider" max="0.90" min="0.10" oninput="document.getElementById('nms-val').innerText = Number(this.value).toFixed(2)" step="0.05" type="range" value="0.45"/>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm uppercase text-on-surface-variant font-bold">Min Area Filter</span>
+<span class="font-mono text-body-sm text-on-surface font-semibold">120 px² (Serrano Calyx Floor)</span>
+</div>
+</div>
+</div>
+<!-- Identified Specimen Log (Scrollable Feed) -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">format_list_bulleted</span>
+<span class="font-title-md text-title-md text-primary">Identified Specimen Log</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">6 of 18 Cataloged</span>
+</div>
+<!-- Scrollable Specimen Cards List -->
+<div class="flex flex-col gap-space-xs max-h-[380px] overflow-y-auto pr-1">
+<!-- Specimen Card #01 -->
+<div class="p-space-sm rounded-lg bg-surface hover:bg-surface-container transition-all flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono text-label-sm flex items-center justify-center font-bold">#01</span>
+<span class="font-title-md text-body-sm text-primary">Serrano · Specimen A</span>
+</div>
+<span class="font-label-sm uppercase px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-bold">Ripe</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-mono text-on-surface-variant text-[11px]">
+<span>Conf: <strong class="text-primary font-bold">96.4%</strong></span>
+<span>Length: 82mm</span>
+<span>Pos: [342, 180, 140, 65]</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span> Grade-A Pericarp
+              </span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Edit</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Flag</button>
+</div>
+</div>
+</div>
+<!-- Specimen Card #02 -->
+<div class="p-space-sm rounded-lg bg-surface hover:bg-surface-container transition-all flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono text-label-sm flex items-center justify-center font-bold">#02</span>
+<span class="font-title-md text-body-sm text-primary">Serrano · Immature</span>
+</div>
+<span class="font-label-sm uppercase px-2 py-0.5 rounded bg-secondary-fixed text-secondary font-bold">Unripe</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-mono text-on-surface-variant text-[11px]">
+<span>Conf: <strong class="text-primary font-bold">94.1%</strong></span>
+<span>Length: 76mm</span>
+<span>Pos: [112, 290, 125, 58]</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">check</span> Calyx Turgid
+              </span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Edit</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Flag</button>
+</div>
+</div>
+</div>
+<!-- Specimen Card #03: PATHOLOGY WARNING -->
+<div class="p-space-sm rounded-lg bg-tertiary-fixed/30 hover:bg-tertiary-fixed/50 transition-all flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-tertiary-container text-on-tertiary font-mono text-label-sm flex items-center justify-center font-bold">#03</span>
+<span class="font-title-md text-body-sm text-tertiary">Bird's Eye · Necrosis</span>
+</div>
+<span class="font-label-sm uppercase px-2 py-0.5 rounded bg-error text-on-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">warning</span> Damaged
+              </span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-mono text-tertiary text-[11px]">
+<span>Conf: <strong>88.7%</strong></span>
+<span>Lesion: 4.2mm²</span>
+<span>Pos: [430, 480, 130, 80]</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-error font-semibold flex items-center gap-1">
+                Colletotrichum capsici
+              </span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary text-[11px] font-label-sm uppercase font-bold" type="button">Cull Specimen</button>
+</div>
+</div>
+</div>
+<!-- Specimen Card #04 -->
+<div class="p-space-sm rounded-lg bg-surface hover:bg-surface-container transition-all flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono text-label-sm flex items-center justify-center font-bold">#04</span>
+<span class="font-title-md text-body-sm text-primary">Bird's Eye · Desiccated</span>
+</div>
+<span class="font-label-sm uppercase px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-bold">Dried</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-mono text-on-surface-variant text-[11px]">
+<span>Conf: <strong>91.2%</strong></span>
+<span>Length: 38mm</span>
+<span>Pos: [680, 160, 95, 45]</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-on-surface-variant">Spice Powder Canal Divert</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Route</button>
+</div>
+</div>
+<!-- Specimen Card #05 -->
+<div class="p-space-sm rounded-lg bg-surface hover:bg-surface-container transition-all flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono text-label-sm flex items-center justify-center font-bold">#05</span>
+<span class="font-title-md text-body-sm text-primary">Serrano · Senescent</span>
+</div>
+<span class="font-label-sm uppercase px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-bold">Old</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-mono text-on-surface-variant text-[11px]">
+<span>Conf: <strong>82.5%</strong></span>
+<span>Length: 79mm</span>
+<span>Pos: [700, 480, 110, 60]</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-on-surface-variant">Sauce Mash Target</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Route</button>
+</div>
+</div>
+<!-- Specimen Card #06 -->
+<div class="p-space-sm rounded-lg bg-surface hover:bg-surface-container transition-all flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono text-label-sm flex items-center justify-center font-bold">#06</span>
+<span class="font-title-md text-body-sm text-primary">Bird's Eye · Premium</span>
+</div>
+<span class="font-label-sm uppercase px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-bold">Ripe</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-mono text-on-surface-variant text-[11px]">
+<span>Conf: <strong>97.8%</strong></span>
+<span>Length: 42mm</span>
+<span>Pos: [160, 700, 115, 55]</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-secondary">Export Grade A1</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-low hover:bg-surface-container-high text-[11px] font-label-sm uppercase font-bold text-on-surface" type="button">Details</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Diagnostic Manifest & Batch Integration Panel -->
+<div class="mt-space-lg w-full bg-surface-container-lowest p-space-md rounded-xl shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl text-secondary-fixed">fact_check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary">Agronomist Batch Verification Action Bar</span>
+<span class="font-label-sm bg-surface-container px-2 py-0.5 rounded font-mono text-secondary font-bold">Lot #CH-2025-089</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<strong class="text-primary font-semibold">18 chili bounding boxes calculated</strong> · 2 specimens flagged for secondary sorting diversion · Pericarp firmness index rated 88/100.
+        </p>
+</div>
+</div>
+<!-- Multi-Action Bar -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="px-space-md py-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm transition-colors shadow-sm flex items-center gap-1.5" onclick="saveManifest()" type="button">
+<span class="material-symbols-outlined text-base text-secondary">save</span>
+<span>Save Manifest</span>
+</button>
+<button class="px-space-md py-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm transition-colors shadow-sm flex items-center gap-1.5" onclick="exportAnnotations()" type="button">
+<span class="material-symbols-outlined text-base text-secondary">file_download</span>
+<span>Export Annotations (JSON)</span>
+</button>
+<a class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-title-md text-body-sm hover:bg-primary-container transition-all shadow-md flex items-center gap-2" data-path="risk-assessment" href="#">
+<span>Forward Lot to Post-Harvest Risk Assessment</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Real-time Toast Feedback Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-primary text-on-primary px-space-md py-space-sm rounded-lg shadow-2xl flex items-center gap-space-sm" id="action-toast">
+<span class="material-symbols-outlined text-secondary-fixed" id="toast-icon">check_circle</span>
+<span class="font-body-sm text-body-sm font-semibold" id="toast-message">Manifest successfully recorded to lot telemetry.</span>
+</div>
+</div>
+<!-- Client-side Logic for Detection HUD Interactions & Simulated States -->
+<script>
+  // Stream Pause / Play Toggle
+  let isStreamActive = true;
+  const streamBtn = document.getElementById('stream-toggle-btn');
+  const streamIcon = document.getElementById('stream-icon');
+  const streamLabel = document.getElementById('stream-label');
+
+  if (streamBtn) {
+    streamBtn.addEventListener('click', function() {
+      isStreamActive = !isStreamActive;
+      if (isStreamActive) {
+        streamIcon.textContent = 'pause';
+        streamLabel.textContent = 'Pause Stream';
+        showToast('Optical feed resumed at 60 FPS.', 'play_arrow');
+      } else {
+        streamIcon.textContent = 'play_arrow';
+        streamLabel.textContent = 'Resume Stream';
+        showToast('Optical feed frozen on active frame #0482.', 'pause');
+      }
+    });
+  }
+
+  // Toggle Bounding Boxes Layer
+  let boxesVisible = true;
+  function toggleBoxesLayer() {
+    boxesVisible = !boxesVisible;
+    const layer = document.getElementById('detection-boxes-layer');
+    const btn = document.getElementById('toggle-boxes');
+    if (layer) {
+      layer.style.opacity = boxesVisible ? '1' : '0';
+    }
+    if (btn) {
+      if (boxesVisible) {
+        btn.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors bg-surface-container-low text-primary font-bold';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface';
+      }
+    }
+    showToast(boxesVisible ? 'Bounding box overlays enabled.' : 'Bounding box overlays hidden.', 'layers');
+  }
+
+  // Toggle Class Labels & Conf
+  let labelsVisible = true;
+  function toggleLabels() {
+    labelsVisible = !labelsVisible;
+    const labels = document.querySelectorAll('#detection-boxes-layer [class*="-top-7"]');
+    const btn = document.getElementById('toggle-labels');
+    labels.forEach(el => {
+      el.style.display = labelsVisible ? 'flex' : 'none';
+    });
+    if (btn) {
+      if (labelsVisible) {
+        btn.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors bg-surface-container-low text-primary font-bold';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface';
+      }
+    }
+  }
+
+  // Heatmap & NIR False Color Visual Filters
+  let heatmapOn = false;
+  let nirOn = false;
+  const viewportImg = document.getElementById('viewport-image');
+
+  function toggleHeatmapFilter() {
+    heatmapOn = !heatmapOn;
+    nirOn = false;
+    updateImgFilter();
+    const btn = document.getElementById('toggle-heatmap');
+    const nirBtn = document.getElementById('toggle-nir');
+    if (btn) {
+      btn.className = heatmapOn 
+        ? 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors bg-surface-container-low text-primary font-bold'
+        : 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface';
+    }
+    if (nirBtn) nirBtn.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface';
+    showToast(heatmapOn ? 'Chlorophyll spectral grading overlay active.' : 'RGB visual stream restored.', 'filter_vintage');
+  }
+
+  function toggleNIRFilter() {
+    nirOn = !nirOn;
+    heatmapOn = false;
+    updateImgFilter();
+    const btn = document.getElementById('toggle-nir');
+    const heatBtn = document.getElementById('toggle-heatmap');
+    if (btn) {
+      btn.className = nirOn 
+        ? 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors bg-surface-container-low text-primary font-bold'
+        : 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface';
+    }
+    if (heatBtn) heatBtn.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm transition-colors text-surface/70 hover:text-surface';
+    showToast(nirOn ? 'NIR 850nm reflectance false-color active.' : 'RGB visual stream restored.', 'wb_iridescent');
+  }
+
+  function updateImgFilter() {
+    if (!viewportImg) return;
+    if (heatmapOn) {
+      viewportImg.style.filter = 'contrast(160%) saturate(220%) hue-rotate(90deg)';
+    } else if (nirOn) {
+      viewportImg.style.filter = 'invert(15%) saturate(30%) sepia(80%) hue-rotate(120deg) brightness(1.1)';
+    } else {
+      viewportImg.style.filter = 'none';
+    }
+  }
+
+  // Simulated Optical Rig States
+  function toggleSimulatedState(state) {
+    const emptyOverlay = document.getElementById('empty-tray-overlay');
+    const blurOverlay = document.getElementById('blur-warning-overlay');
+    const offlineOverlay = document.getElementById('offline-overlay');
+    const boxesLayer = document.getElementById('detection-boxes-layer');
+    const totalCount = document.getElementById('total-count-display');
+
+    // Reset all overlays
+    if (emptyOverlay) emptyOverlay.classList.add('hidden');
+    if (blurOverlay) blurOverlay.classList.add('hidden');
+    if (offlineOverlay) offlineOverlay.classList.add('hidden');
+    if (boxesLayer) boxesLayer.classList.remove('hidden');
+
+    // Update buttons styling
+    const states = ['active', 'empty', 'blur', 'offline'];
+    states.forEach(s => {
+      const btn = document.getElementById('sim-btn-' + s);
+      if (btn) {
+        if (s === state) {
+          btn.className = 'px-3 py-1.5 rounded font-label-sm uppercase font-bold text-label-sm bg-primary-container text-on-primary shadow-sm transition-all';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded font-label-sm uppercase font-bold text-label-sm text-on-surface hover:bg-surface-container-high transition-all';
+        }
+      }
+    });
+
+    if (state === 'active') {
+      if (totalCount) totalCount.innerText = '18';
+      showToast('Live stream optical pipeline nominal.', 'sensors');
+    } else if (state === 'empty') {
+      if (emptyOverlay) emptyOverlay.classList.remove('hidden');
+      if (boxesLayer) boxesLayer.classList.add('hidden');
+      if (totalCount) totalCount.innerText = '0';
+      showToast('Empty Conveyor Tray Detected.', 'info');
+    } else if (state === 'blur') {
+      if (blurOverlay) blurOverlay.classList.remove('hidden');
+      if (boxesLayer) boxesLayer.classList.add('hidden');
+      showToast('Warning: Optical Rig focal plane occluded.', 'warning');
+    } else if (state === 'offline') {
+      if (offlineOverlay) offlineOverlay.classList.remove('hidden');
+      if (boxesLayer) boxesLayer.classList.add('hidden');
+      showToast('Critical: Camera connection timed out.', 'error');
+    }
+  }
+
+  // Re-infer Action Trigger
+  function triggerReinfer() {
+    const icon = document.getElementById('reinfer-icon');
+    if (icon) icon.classList.add('animate-spin');
+    setTimeout(() => {
+      if (icon) icon.classList.remove('animate-spin');
+      showToast('YOLO-Chili-v4.2 re-inferred on current frame in 27.4ms.', 'auto_awesome');
+    }, 450);
+  }
+
+  // Capture Frame
+  function captureFrame() {
+    showToast('Snapshot frame #0482 saved to local inspection cache.', 'camera');
+  }
+
+  // Local Image Upload Handler
+  function handleImageUpload(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        if (viewportImg) {
+          viewportImg.src = event.target.result;
+          showToast(`Imported ${file.name}. Running neural detector...`, 'cloud_done');
+          triggerReinfer();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  // Manifest and JSON Export
+  function saveManifest() {
+    showToast('Inspection Manifest saved to Lot #CH-2025-089 register.', 'check_circle');
+  }
+
+  function exportAnnotations() {
+    const dummyCoco = {
+      batch: "CH-2025-089",
+      timestamp: new Date().toISOString(),
+      optical_rig: "RIG-02-CONVEYOR",
+      specimens: [
+        { id: 1, class: "Ripe", variety: "Serrano", conf: 0.964, bbox: [342, 180, 140, 65] },
+        { id: 2, class: "Unripe", variety: "Serrano", conf: 0.941, bbox: [112, 290, 125, 58] },
+        { id: 3, class: "Damaged", pathology: "Colletotrichum capsici", conf: 0.887, bbox: [430, 480, 130, 80] },
+        { id: 4, class: "Dried", variety: "Birdseye", conf: 0.912, bbox: [680, 160, 95, 45] },
+        { id: 5, class: "Old", variety: "Serrano", conf: 0.825, bbox: [700, 480, 110, 60] },
+        { id: 6, class: "Ripe", variety: "Birdseye", conf: 0.978, bbox: [160, 700, 115, 55] }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(dummyCoco, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Chili_Annotations_CH-2025-089.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('COCO/YOLO annotations downloaded.', 'download');
+  }
+
+  // Toast Notification Helper
+  function showToast(msg, iconName = 'check_circle') {
+    const toast = document.getElementById('action-toast');
+    const toastMsg = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+    if (!toast || !toastMsg) return;
+
+    toastMsg.innerText = msg;
+    if (toastIcon && iconName) toastIcon.innerText = iconName;
+
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 2800);
+  }
+</script></main></div></body></html>

@@ -1,8 +1,9 @@
 from collections import Counter
 from io import BytesIO
+from pathlib import Path
 
 import torch
-from fastapi import APIRouter, File, Form, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from PIL import Image
 from torchvision import models, transforms
 
@@ -23,7 +24,11 @@ router = APIRouter(
 # MODEL CONFIGURATION
 # ======================================================
 
-MODEL_PATH = "../models/circulens_quality_efficientnet_b0_finetuned.pth"
+MODEL_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "models"
+    / "circulens_quality_efficientnet_b0_finetuned.pth"
+)
 
 CLASSES = [
     "damaged",
@@ -33,49 +38,44 @@ CLASSES = [
     "unripe",
 ]
 
-
 device = torch.device(
-    "cuda"
-    if torch.cuda.is_available()
-    else "cpu"
+    "cuda" if torch.cuda.is_available() else "cpu"
 )
 
+# EfficientNet is optional until its checkpoint is available.
+model = None
+MODEL_LOAD_ERROR = None
 
-# ======================================================
-# LOAD MODEL
-# ======================================================
+if MODEL_PATH.is_file():
+    try:
+        model = models.efficientnet_b0(weights=None)
 
-model = models.efficientnet_b0(
-    weights=None
-)
+        model.classifier[1] = torch.nn.Linear(
+            model.classifier[1].in_features,
+            len(CLASSES),
+        )
 
-model.classifier[1] = torch.nn.Linear(
-    model.classifier[1].in_features,
-    len(CLASSES),
-)
+        checkpoint = torch.load(
+            MODEL_PATH,
+            map_location=device,
+        )
 
+        if (
+            isinstance(checkpoint, dict)
+            and "model_state_dict" in checkpoint
+        ):
+            model.load_state_dict(checkpoint["model_state_dict"])
+        else:
+            model.load_state_dict(checkpoint)
 
-checkpoint = torch.load(
-    MODEL_PATH,
-    map_location=device,
-)
+        model.to(device)
+        model.eval()
 
-
-if (
-    isinstance(checkpoint, dict)
-    and "model_state_dict" in checkpoint
-):
-    model.load_state_dict(
-        checkpoint["model_state_dict"]
-    )
+    except Exception as exc:
+        model = None
+        MODEL_LOAD_ERROR = str(exc)
 else:
-    model.load_state_dict(
-        checkpoint
-    )
-
-
-model.to(device)
-model.eval()
+    MODEL_LOAD_ERROR = f"Model checkpoint not found: {MODEL_PATH}"
 
 
 # ======================================================
@@ -107,12 +107,17 @@ transform = transforms.Compose([
 # ======================================================
 
 def predict_image(
+    
     image: Image.Image,
 ):
     """
     Run EfficientNet classification
     for a single image.
     """
+    if model is None:
+        raise RuntimeError(
+            f"EfficientNet model is unavailable: {MODEL_LOAD_ERROR}"
+        )
 
     image = image.convert(
         "RGB"
@@ -574,6 +579,15 @@ async def analyze_batch(
     notes: str = Form(""),
     images: list[UploadFile] = File(...),
 ):
+
+    if model is None:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "message": "EfficientNet model is unavailable.",
+                "reason": MODEL_LOAD_ERROR,
+            },
+        )
 
     predictions = []
 

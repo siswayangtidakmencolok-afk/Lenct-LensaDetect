@@ -1,0 +1,139 @@
+/* Promo stage styles. Scoped with the `pr-` prefix; does not touch app styles. */
+
+.pr-root {
+  --pr-bg: #06140D;
+  --pr-bg-2: #0B2017;
+  --pr-mint: #99D3AF;
+  --pr-mint-soft: rgba(153, 211, 175, 0.16);
+  --pr-mint-line: rgba(153, 211, 175, 0.38);
+  --pr-text: #F2FCF4;
+  --pr-muted: #A9C2B3;
+  --pr-cond-damaged: #FF8A7A;
+  --pr-cond-dried: #D9B36C;
+  --pr-cond-old: #B5C0B8;
+  --pr-cond-ripe: #F2705A;
+  --pr-cond-unripe: #8FD6A8;
+  min-height: 100vh;
+  background: #020805;
+  color: var(--pr-text);
+  font-family: "Manrope", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.pr-viewport {
+  width: 100%;
+  max-width: calc((100vh - 120px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background: var(--pr-bg);
+  border-radius: 6px;
+}
+.pr-viewport:fullscreen { max-width: none; border-radius: 0; background: var(--pr-bg); }
+
+.pr-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 35%, rgba(43, 78, 59, 0.45), transparent 70%),
+    var(--pr-bg);
+}
+
+.pr-scene { position: absolute; inset: 0; will-change: opacity; }
+.pr-layer { position: absolute; }
+
+.pr-glass {
+  position: absolute;
+  background: linear-gradient(160deg, rgba(18, 53, 36, 0.78), rgba(6, 20, 13, 0.72));
+  border: 1px solid var(--pr-mint-line);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(153, 211, 175, 0.06) inset,
+    0 0 36px rgba(153, 211, 175, 0.14),
+    0 30px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.pr-glass-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--pr-mint-line);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pr-muted);
+}
+.pr-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pr-mint-line); }
+
+.pr-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--pr-mint-line);
+  background: rgba(10, 32, 22, 0.82);
+  color: var(--pr-text);
+  font-size: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 0 24px rgba(153, 211, 175, 0.12);
+}
+.pr-chip-active { border-color: var(--pr-mint); background: rgba(153, 211, 175, 0.16); box-shadow: 0 0 36px rgba(153, 211, 175, 0.35); }
+
+.pr-eyebrow {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pr-mint);
+}
+.pr-serif { font-family: "Playfair Display", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+.pr-caption { font-size: 26px; color: var(--pr-muted); }
+.pr-mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+.pr-shot { display: block; width: 100%; height: auto; }
+
+/* Controls (outside the 16:9 frame so they are not recorded) */
+.pr-controls {
+  width: 100%;
+  max-width: calc((100vh - 120px) * 16 / 9);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.pr-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid rgba(153, 211, 175, 0.35); background: #0B2017; color: #F2FCF4;
+  font: 600 14px "Manrope", system-ui, sans-serif;
+}
+.pr-btn:hover { background: #123524; }
+.pr-btn:focus-visible { outline: 2px solid #99D3AF; outline-offset: 2px; }
+.pr-range { flex: 1; min-width: 160px; accent-color: #99D3AF; }
+.pr-time { font-variant-numeric: tabular-nums; color: #A9C2B3; min-width: 110px; }
+.pr-scene-label { color: #99D3AF; min-width: 180px; }
+.pr-note { width: 100%; max-width: calc((100vh - 120px) * 16 / 9); font-size: 12.5px; color: #7F978A; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-glass { backdrop-filter: none; }
+}
+
+a.pr-btn { text-decoration: none; }
+.pr-btn[disabled] { opacity: 0.45; cursor: not-allowed; }

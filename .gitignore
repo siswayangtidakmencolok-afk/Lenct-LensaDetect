@@ -27,6 +27,13 @@ runs/
 wandb/
 lightning_logs/
 
+# Node.js
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+
 # Dataset directories (actual data stored externally)
 data/
 dataset/
@@ -45,3 +52,27 @@ datasets/
 .DS_Store
 Thumbs.db
 .vscode/
+# ---- Secrets and environment ----
+.env
+.env.*
+!.env.example
+
+# ---- Python / Node ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+.vercel/
+
+# ---- Promo video: large files and personal media ----
+promo-assets/output/
+promo-assets/derived/
+promo-assets/video/
+promo-assets/*.mp4
+promo-assets/*.mpeg
+promo-assets/*.webm
+promo-assets/*.mp3
+promo-assets/*.wav
+frontend/public/promo-media/

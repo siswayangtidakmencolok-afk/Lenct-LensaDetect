@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#99d3af", "on-primary-fixed": "#002112", "surface-container": "#e6f0e8", "on-tertiary-container": "#f56c4f", "error-container": "#ffdad6", "surface-container-highest": "#dbe5dd", "on-secondary": "#ffffff", "on-surface-variant": "#414843", "primary-fixed": "#c5ecd2", "inverse-surface": "#29322d", "surface-container-lowest": "#ffffff", "on-primary-container": "#7a9f88", "primary": "#001f11", "on-background": "#151d19", "surface-container-high": "#e1ebe3", "outline-variant": "#c1c8c1", "on-secondary-fixed": "#002111", "surface-bright": "#f2fcf4", "inverse-primary": "#a9cfb7", "background": "#f2fcf4", "on-tertiary-fixed": "#3e0500", "secondary-container": "#b2edc7", "inverse-on-surface": "#e9f3eb", "primary-fixed-dim": "#a9cfb7", "on-error-container": "#93000a", "outline": "#727973", "surface-container-low": "#ecf6ee", "surface-variant": "#dbe5dd", "tertiary-fixed": "#ffdad3", "primary-container": "#123524", "on-primary-fixed-variant": "#2b4e3b", "tertiary": "#3b0500", "on-surface": "#151d19", "surface-tint": "#436652", "on-secondary-container": "#366d4f", "on-tertiary": "#ffffff", "on-error": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed-dim": "#ffb4a4", "on-secondary-fixed-variant": "#175035", "error": "#ba1a1a", "on-tertiary-fixed-variant": "#891e07", "surface": "#f2fcf4", "tertiary-container": "#610d00", "surface-dim": "#d2ddd5", "secondary-fixed": "#b5f0ca", "secondary": "#32694b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xl": "2.5rem", "margin": "2rem", "margin-lg": "3rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter-lg": "2rem", "space-xs": "0.25rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Playfair Display"], "headline-lg": ["Playfair Display"], "label-lg": ["Manrope"], "body-md": ["Manrope"], "display-lg": ["Playfair Display"], "headline-sm": ["Playfair Display"], "title-md": ["Manrope"], "label-sm": ["Manrope"], "body-lg": ["Manrope"], "body-sm": ["Manrope"], "display-lg-mobile": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "label-md": ["Manrope"] }, "fontSize": { "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}], "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}], "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="p-space-md flex items-center gap-space-sm"><img alt="CircuLens Chili Lens Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDkI0okb7NMn5XpILWsUNnm6zCJa4CLy0PAK5AsvXKhJWx0B5Dzi5f3FOsXzxQe8JW2dts5ezi0CU6kZof4mkwTzkJy_ecHjQVx-oTEQUA5gj2GYHaBZdMZqGLt4wXRJP2q8Ldn-hZU_hPpDTO21eiLWqGnLzQatad_5jnDjBQ_T1y21CVIyhbvPZGz73BFPET7HbJ6jiJSfHga0qYBQ5bHKMukIh3CdplTPHGAO5C9"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">CircuLens</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">CHILI AGROSYSTEM · POST-HARVEST QA</span></div></div><div class="px-space-md pb-space-sm"><button class="w-full flex items-center justify-between bg-surface-container px-space-sm py-space-xs rounded text-left hover:bg-surface-container-high transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Facility Station</span><span class="font-body-sm text-body-sm font-label-lg text-on-surface truncate">Sonora Chili Processing Unit #03</span></div><span class="material-symbols-outlined text-secondary shrink-0">expand_more</span></button></div><div class="px-space-md pt-space-xs pb-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">Inspection Workflows</span></div><nav class="flex flex-col px-space-md gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="overview" href="#"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="batch-analysis" href="#"><span class="material-symbols-outlined text-title-md">biotech</span><span>Batch Analysis</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs transition-all bg-primary-container text-on-primary font-bold rounded" data-path="analysis-results" href="#"><span class="material-symbols-outlined text-title-md">analytics</span><span>Analysis Results</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="risk-assessment" href="#"><span class="material-symbols-outlined text-title-md">flip_camera_ios</span><span>Risk Assessment</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="circular-options" href="#"><span class="material-symbols-outlined text-title-md">recycling</span><span>Circular Options</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="object-detection" href="#"><span class="material-symbols-outlined text-title-md">view_in_ar</span><span>Object Detection</span></a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">Records &amp; Registry</span></div><nav class="flex flex-col px-space-md gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="field-observations" href="#"><span class="material-symbols-outlined text-title-md">assignment_late</span><span>Field Observations</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="inspection-archives" href="#"><span class="material-symbols-outlined text-title-md">inventory_2</span><span>Inspection Archives</span></a></nav></div><div class="flex flex-col p-space-md gap-space-sm"><div class="bg-surface-container p-space-sm rounded flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider font-semibold">System Telemetry</span><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">Optical API</span><div class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm uppercase font-semibold text-secondary">Connected</span></div></div><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">AI Engine</span><span class="font-label-sm text-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary font-semibold">Demo Mode</span></div><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface">Classifier v2.4</span><div class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">Loaded</span></div></div></div><div class="flex items-center gap-space-sm pt-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCug8P8xCvxfeQoNp5hnbY-qRobWelpdHrh3x3z00g8YF-242zvw0QeSIrCIboJ_tPeiGd_yorgUzMODbQtszVnjPu6Sax_xbeSHaO1Uto7E9k5An2sgSyqovoqOuN7W_BguG4VzzoCmikycuitq0Cb8gdi7mESpyOPc6l8qOTDjaUaPn7xFIIcpswQY_FXd3IyVngx2LiJzlINUspMLV39hGQb1yN6eeo9GBJ21rY"/><div class="flex flex-col min-w-0"><span class="font-title-md text-body-sm font-semibold text-on-surface truncate">Ing. Mateo Cárdenas</span><span class="font-body-sm text-label-sm text-on-surface-variant truncate">Chief Agronomist &amp; QA Lead</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm bg-surface-container-low px-space-sm py-space-xs rounded"><span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Lot</span><span class="font-body-sm text-body-sm font-semibold text-primary">Batch #CH-2025-089</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Variety</span><span class="font-body-sm text-body-sm text-on-surface">Capsicum annuum (Serrano &amp; Birdseye)</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm uppercase font-bold text-tertiary-container">Local QA Mode</span></div><div class="flex items-center bg-surface-container-lowest px-space-sm py-space-xs rounded shadow-[0_1px_8px_rgba(0,0,0,0.04)] w-64 lg:w-96"><span class="material-symbols-outlined text-on-surface-variant mr-space-xs">search</span><input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none w-full" placeholder="Search chili lot ID, condition, or observation #..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface rounded-full transition-colors" type="button"><span class="material-symbols-outlined">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCug8P8xCvxfeQoNp5hnbY-qRobWelpdHrh3x3z00g8YF-242zvw0QeSIrCIboJ_tPeiGd_yorgUzMODbQtszVnjPu6Sax_xbeSHaO1Uto7E9k5An2sgSyqovoqOuN7W_BguG4VzzoCmikycuitq0Cb8gdi7mESpyOPc6l8qOTDjaUaPn7xFIIcpswQY_FXd3IyVngx2LiJzlINUspMLV39hGQb1yN6eeo9GBJ21rY"/></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-lg py-space-md"><div class="flex flex-col w-full">
+<!-- Top Archival Batch Ribbon -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm mb-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary px-2 py-0.5 rounded bg-secondary-container/40">Official Botanical Audit</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">•</span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Certificate #CH-2025-089-RES</span>
+</div>
+<div class="flex flex-wrap items-baseline gap-x-space-md gap-y-1">
+<h1 class="font-headline-lg text-headline-lg text-primary">Sonora Field 4B · Serrano &amp; Bird's Eye Mix</h1>
+<span class="font-title-md text-title-md text-on-surface-variant font-medium">(1,450 kg Net Load)</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-title-md text-secondary">calendar_today</span>
+            October 24, 2025 · 08:45 AM PST
+          </span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-title-md text-secondary">tune</span>
+            Dual-Stream: AI Prescreen + Agronomist Audit
+          </span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-title-md">science</span>
+            Classifier v2.4 Offline Demo
+          </span>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-2 bg-surface-container px-space-md py-space-sm rounded text-primary hover:bg-surface-container-high transition-colors font-label-lg text-label-lg shadow-sm" type="button">
+<span class="material-symbols-outlined text-title-md">picture_as_pdf</span>
+          Export PDF
+        </button>
+<button class="inline-flex items-center gap-2 bg-surface-container px-space-md py-space-sm rounded text-primary hover:bg-surface-container-high transition-colors font-label-lg text-label-lg shadow-sm" type="button">
+<span class="material-symbols-outlined text-title-md">print</span>
+          Print Manifest
+        </button>
+<button class="inline-flex items-center gap-2 bg-primary-container px-space-md py-space-sm rounded text-on-primary hover:bg-primary transition-colors font-label-lg text-label-lg shadow-sm" type="button">
+<span class="material-symbols-outlined text-title-md">precision_manufacturing</span>
+          Transmit to Robot
+        </button>
+</div>
+</div>
+</div>
+<!-- Executive Produce Summary Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Batch Grade -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Overall Batch Condition</span>
+<span class="font-headline-lg text-headline-lg text-primary mt-1">GRADE B+</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">verified</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container/60 -mx-space-md -mb-space-md px-space-md py-space-xs rounded-b-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium">Dual-Route Allocation: Fresh &amp; Spice Mill</p>
+</div>
+</div>
+<!-- Card 2: Total Specimens -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Specimens Audited</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-primary">428</span>
+<span class="font-title-md text-title-md text-on-surface-variant">chilies</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">filter_center_focus</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container/60 -mx-space-md -mb-space-md px-space-md py-space-xs rounded-b-lg flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">6 Visual Sorting Trays</span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">71.3 avg / tray</span>
+</div>
+</div>
+<!-- Card 3: AI Confidence -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">AI Optical Precision</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-primary">91.8%</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold uppercase">Demo Weights</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/60 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container/60 -mx-space-md -mb-space-md px-space-md py-space-xs rounded-b-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Offline simulated neural network</p>
+</div>
+</div>
+<!-- Card 4: Post-Harvest Shelf Life -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Projected Viability</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-primary">11.5</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Days</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">ac_unit</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container/60 -mx-space-md -mb-space-md px-space-md py-space-xs rounded-b-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant">At 8.0°C cold storage · 85% RH</p>
+</div>
+</div>
+</div>
+<!-- Visual Produce Stream & Distribution Matrix Section -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Produce Photo Inspection Anchor -->
+<div class="xl:col-span-5 flex flex-col gap-space-sm">
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-title-md">camera</span>
+<span class="font-title-md text-title-md text-primary">Conveyor Optical Feed #03</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded bg-secondary text-on-secondary font-bold">Tray Snapshot Verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Direct high-resolution optical sample from wooden bulk reception bin. Detected clusters annotated below.
+          </p>
+<!-- Annotated Optical Preview Area -->
+<div class="relative rounded overflow-hidden aspect-[4/3] bg-surface-container-high shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Chili sorting inspection table filled with fresh harvest ripe red serrano chilies and bright green bird's eye chilies on rustic wooden packhouse sorting trays with burlap sacks and metal scoops in soft natural agricultural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAWibJQUyOpCpx6fB18QjnNpSl9A_-kRRRdiREZqU0OTm28fbEQ_VYCM97vlPKv7yXR-PVh4jC-llowGLCW2BK3UbbOJVythSXqOqiF5rlCcne0cfYhGMqCiv9wdO2pT06Slc-R9XZ838mCcaLqglU30UeC21sOnBoQz60Q1vVbhXPyZiYsjDyEJxbgG7ks7u1RHs_byJzxOLXCEV3lO9aux-haZWPmfodXae0ylA"/>
+<!-- Simulated Glassmorphic Bounding Box Overlays -->
+<div class="absolute top-[28%] left-[22%] w-[24%] h-[20%] rounded border-2 border-dashed border-red-500 bg-red-950/20 backdrop-blur-xs flex flex-col justify-start p-1 pointer-events-none">
+<span class="font-label-sm text-label-sm font-bold bg-primary text-on-primary px-1 py-0.5 rounded w-max">Ripe (98.4%)</span>
+</div>
+<div class="absolute bottom-[20%] right-[18%] w-[22%] h-[24%] rounded border-2 border-dashed border-green-600 bg-green-950/20 backdrop-blur-xs flex flex-col justify-start p-1 pointer-events-none">
+<span class="font-label-sm text-label-sm font-bold bg-secondary text-on-secondary px-1 py-0.5 rounded w-max">Unripe (94.1%)</span>
+</div>
+<div class="absolute top-[15%] right-[25%] w-[18%] h-[18%] rounded border-2 border-dashed border-amber-600 bg-amber-950/20 backdrop-blur-xs flex flex-col justify-start p-1 pointer-events-none">
+<span class="font-label-sm text-label-sm font-bold bg-tertiary-container text-on-tertiary px-1 py-0.5 rounded w-max">Damaged (89.0%)</span>
+</div>
+<!-- Optical HUD status overlay -->
+<div class="absolute bottom-2 left-2 right-2 bg-primary-container/85 backdrop-blur-md px-space-sm py-1.5 rounded flex items-center justify-between text-on-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider">Frame #0482 · Calibrated Focus</span>
+</div>
+<span class="font-label-sm text-label-sm font-mono text-primary-fixed">RGB/NIR 60FPS</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Field Station: Hermosillo Sector 04B</span>
+<span class="font-label-md text-label-md font-semibold text-primary">Illumination: 5200K Diffuse</span>
+</div>
+</div>
+</div>
+<!-- Condition Distribution Matrix -->
+<div class="xl:col-span-7 flex flex-col">
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm h-full flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<h2 class="font-headline-md text-headline-md text-primary">Condition Distribution Matrix</h2>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Standard 428-Unit Sample</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Quantified harvest split based on dual-path image analytics and agronomist verification threshold.
+          </p>
+<!-- Distribution Stack Bar (SVG Visualization) -->
+<div class="mb-space-md">
+<div class="w-full h-4 rounded-full overflow-hidden flex bg-surface-container">
+<div class="bg-[#A63821] h-full" style="width: 66.8%" title="Ripe: 66.8%"></div>
+<div class="bg-[#345C40] h-full" style="width: 13.5%" title="Unripe: 13.5%"></div>
+<div class="bg-[#722E23] h-full" style="width: 9.8%" title="Dried: 9.8%"></div>
+<div class="bg-[#984A2C] h-full" style="width: 7.0%" title="Damaged: 7.0%"></div>
+<div class="bg-[#4F4637] h-full" style="width: 2.8%" title="Old: 2.8%"></div>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span>0%</span>
+<span>100% Certified Specimen Mass</span>
+</div>
+</div>
+<!-- Category Breakdown Rows -->
+<div class="flex flex-col gap-space-xs">
+<!-- Ripe -->
+<div class="p-space-sm rounded bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-3 h-3 rounded-full bg-[#A63821] shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-body-md font-semibold text-primary">Ripe (Red &amp; Deep Crimson)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Target Destination: Fresh Supermarket Packaging (Tier 1 Export)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 justify-between sm:justify-end">
+<span class="font-body-md text-body-md text-on-surface-variant">286 units</span>
+<span class="font-label-lg text-label-lg font-bold text-[#A63821] w-14 text-right">66.8%</span>
+</div>
+</div>
+<!-- Unripe -->
+<div class="p-space-sm rounded bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-3 h-3 rounded-full bg-[#345C40] shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-body-md font-semibold text-primary">Unripe (Firm Deep Green)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Target Destination: Secondary Holding Room (Ethylene-Assisted Ripening)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 justify-between sm:justify-end">
+<span class="font-body-md text-body-md text-on-surface-variant">58 units</span>
+<span class="font-label-lg text-label-lg font-bold text-[#345C40] w-14 text-right">13.5%</span>
+</div>
+</div>
+<!-- Dried -->
+<div class="p-space-sm rounded bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-3 h-3 rounded-full bg-[#722E23] shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-body-md font-semibold text-primary">Dried / Desiccated (Rust/Brown)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Target Destination: Premium Crushed Chili Flake &amp; Spice Mill Line</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 justify-between sm:justify-end">
+<span class="font-body-md text-body-md text-on-surface-variant">42 units</span>
+<span class="font-label-lg text-label-lg font-bold text-[#722E23] w-14 text-right">9.8%</span>
+</div>
+</div>
+<!-- Damaged -->
+<div class="p-space-sm rounded bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-3 h-3 rounded-full bg-[#984A2C] shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-body-md font-semibold text-primary">Damaged (Lesion, Puncture, Blister)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Target Destination: Fermentation Mash &amp; High-Acid Hot Sauce Puree</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 justify-between sm:justify-end">
+<span class="font-body-md text-body-md text-on-surface-variant">30 units</span>
+<span class="font-label-lg text-label-lg font-bold text-[#984A2C] w-14 text-right">7.0%</span>
+</div>
+</div>
+<!-- Old / Wrinkled -->
+<div class="p-space-sm rounded bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-3 h-3 rounded-full bg-[#4F4637] shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-body-md font-semibold text-primary">Old / Over-mature (Softened Pericarp)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Target Destination: High-Nitrogen Packhouse Bio-Compost Digester</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 justify-between sm:justify-end">
+<span class="font-body-md text-body-md text-on-surface-variant">12 units</span>
+<span class="font-label-lg text-label-lg font-bold text-[#4F4637] w-14 text-right">2.8%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex flex-wrap items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Cumulative Fresh Market Grade Yield: <strong class="text-secondary font-semibold">80.3%</strong> (Ripe + Regulated Unripe)</span>
+<span class="text-tertiary font-medium">Rejection / Puree Diversion: 9.8%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Farmer & Packhouse Commercial Explanation Box (High-Clarity Narrative) -->
+<div class="bg-surface-container rounded-lg p-space-lg shadow-sm mb-space-xl">
+<div class="flex flex-col md:flex-row items-start gap-space-md">
+<div class="w-12 h-12 rounded bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-headline-sm">insights</span>
+</div>
+<div class="flex flex-col gap-space-xs flex-1">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary">Grower &amp; Packhouse Action Summary</h3>
+<span class="font-label-sm text-label-sm uppercase tracking-wide bg-secondary-container px-2 py-0.5 rounded text-on-secondary-container font-bold">Clear Guidance</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+<strong>What this means for your shipment:</strong> <span class="text-secondary font-bold">80.3%</span> of this batch (approx. 1,164 kg) meets premium commercial standards for immediate supermarket distribution at full wholesale contract price. By removing the <span class="font-semibold text-tertiary">42 kg of dried pods</span> and <span class="font-semibold text-tertiary">30 kg of punctured specimens</span> before bin packing, you actively eliminate the risk of latent fungal spread during transit and recover an estimated <strong>$640.00 USD</strong> in secondary spice milling and sauce puree channels.
+        </p>
+<div class="flex flex-wrap items-center gap-x-space-lg gap-y-space-xs mt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-title-md">check_circle</span>
+            Rot mitigation achieved
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-title-md">check_circle</span>
+            Cold chain holding window: 11.5 days verified
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-title-md">monetization_on</span>
+            Zero produce landfill penalty
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Specimen Inspection Log (Image-by-Image Table) -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Specimen Run Log &amp; Frame Verification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sequential camera feed captures across sorting line conveyors</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="bg-surface-container-lowest px-space-sm py-1 rounded font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors shadow-sm" type="button">
+          All Frames (6)
+        </button>
+<button class="bg-surface-container px-space-sm py-1 rounded font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+          Flagged Defect Trays (2)
+        </button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="font-label-md text-label-md uppercase tracking-wider text-secondary border-b-0 bg-surface-container">
+<th class="p-space-sm font-semibold rounded-l">Frame &amp; Sample</th>
+<th class="p-space-sm font-semibold">Chili Specimens</th>
+<th class="p-space-sm font-semibold">Primary Pathology / Condition</th>
+<th class="p-space-sm font-semibold">Verification Audit</th>
+<th class="p-space-sm font-semibold">Designated Disposition</th>
+<th class="p-space-sm font-semibold text-right rounded-r">Confidence</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container/40 transition-colors">
+<td class="p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-9 rounded overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up Macro view of ripe glossy red serrano chili batch on clean packing line" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2lxXsqtJmKOOu0GbGqqXM3zCfc0jhyvQpdcgFq3ndbhfmJMxJEeRB5Kpm-xFn2NUN5VSWCEQCVGxGfqLgOhKxlYOX2ZJdKvFH1Oo984qMAAI3chcLhbFWNzxcQezf_QD0zIdiAlZre8gOE6V8HNkStubOXZSJ2tGc-4Th0os0u2QVd2E_WBq-tPfafarPYLTiMofno38qQbQm9MmXr50jhWAN47nnkLDqj2cjads"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-sm font-bold text-primary">Frame #0481</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tray A · Serrano Core</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm font-semibold text-on-surface">76 Detected</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#A63821]/15 text-[#A63821] font-bold">
+                Ripe Clean (94%)
+              </span>
+</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/50">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+                AI Detected
+              </span>
+</td>
+<td class="p-space-sm font-medium text-on-surface">Supermarket Fresh Pack</td>
+<td class="p-space-sm text-right font-mono font-semibold text-secondary">97.4%</td>
+</tr>
+<!-- Row 2 (With Manual Verification) -->
+<tr class="bg-surface-container-low hover:bg-surface-container/40 transition-colors">
+<td class="p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-9 rounded overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bird's eye red chilies with minor sunscald surface blemishes on packing table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxxCKptA7JHw1mj2rgAxnexQw5dzQ-d5ZNz-v2b6ffdRDl9_uLhJozGd3YR5zjDO_UHUsoV8pALQKJ8I7eldmveKsUngJdx4o2Uwo8y4szv9ebnL5ePHXR0dBhdJIVukQ7KPlsiu8C_kOBGz3z7_2RvSxjgeSOIDe-W2fzouL39DBKeYeXmW_wWUY8VbvLNcuZLI7BkOnDwfnG_DvlMBnTiCJZeyc5_SkcBepAkUc"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-sm font-bold text-primary">Frame #0482</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tray B · Bird's Eye</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm font-semibold text-on-surface">69 Detected</td>
+<td class="p-space-sm">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#984A2C]/15 text-[#984A2C] font-bold w-max">
+                  Sunscald Lesions
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 pods downgraded</span>
+</div>
+</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase font-semibold text-tertiary-container px-2 py-0.5 rounded bg-tertiary-fixed/80">
+<span class="material-symbols-outlined text-sm">how_to_reg</span>
+                Manual Verified (Mateo C.)
+              </span>
+</td>
+<td class="p-space-sm font-medium text-tertiary">Diverted to Puree Line</td>
+<td class="p-space-sm text-right font-mono font-semibold text-primary">91.2%</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container/40 transition-colors">
+<td class="p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-9 rounded overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Deep green unripe serrano chilies crisp and firm on wooden harvest inspection tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy20OtP11no6iQifYDegBFUXGB-b_VVpzvZ0XTDXjiC8cXvBWFBQQ0-ppRzHoCDLiwSBOpywvj2EKBUhks1VqIfGOCUG9M--JR76q5taOcb6ffnszOdf6TgI3wIMR9xWinq3wQyEJrDQgIEwHGRGERikuxm9FicAHtYrWjWOv2_D7rVDJV_axBWNkvfHwP2WLe_S2Y2pRqPCNEJe5nLrmZTtaF0qVFs_CSr0TZ08E"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-sm font-bold text-primary">Frame #0483</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tray C · Serrano Immature</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm font-semibold text-on-surface">74 Detected</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#345C40]/15 text-[#345C40] font-bold">
+                Unripe Firm
+              </span>
+</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/50">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+                AI Detected
+              </span>
+</td>
+<td class="p-space-sm font-medium text-on-surface">Ethylene Staging (48h)</td>
+<td class="p-space-sm text-right font-mono font-semibold text-secondary">95.0%</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low hover:bg-surface-container/40 transition-colors">
+<td class="p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-9 rounded overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Crinkled dried brown red chili peppers on rustic wooden sorter table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0PAlxKQGb1ebITtkuCTWlWxqA9JoC__SAVb51SoAntIhvE7HI9day4KzfTo1zY6QPP9iY3fxNT8TrrBTjsiT2bVYwdfzrDnkCZmnpgl5ziXNQ6dADzAyEtpxnDxsxmW4LBcbSzM4ltsSYvpfqwHOoZRafPaNnLTM-TvIJtQZKo6yWt5IPrxBGB3rKNzBNjSIIRqaSpB9KY8eoa6LJ3EuGxM2oSoQ08dz4Zl8PLuo"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-sm font-bold text-primary">Frame #0484</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tray D · Dry Desiccated</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm font-semibold text-on-surface">68 Detected</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#722E23]/15 text-[#722E23] font-bold">
+                Dried Pericarp
+              </span>
+</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/50">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+                AI Detected
+              </span>
+</td>
+<td class="p-space-sm font-medium text-on-surface">Chili Flake Milling</td>
+<td class="p-space-sm text-right font-mono font-semibold text-secondary">92.8%</td>
+</tr>
+<!-- Row 5 (With Manual Verification) -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container/40 transition-colors">
+<td class="p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-9 rounded overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Chili pepper showing fungal anthracnose dark spots on pericarp in laboratory inspection tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_GS86dCnOFJynJzU9SadnmoX0IfhAZwITDhsIQjRjk7LZ-k3HWPQ5iuLjqMNUpoRq-SpsQkJw5TwfeT73tZQABNMnfgLmHIpNERGa_E_AP2kMH8NsJSBjAXhhw8zAy96hByXiD-Gn0Tcz6DHtLGGLErrErpEcuRth9Z4tUXSwlE86gCisP6K9Oyp6_t8LIUd4JjJDx4qJabR54jIrMHkI6RAjEpU7uu80CgkQau4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-sm font-bold text-primary">Frame #0485</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tray E · Defect Isolation</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm font-semibold text-on-surface">71 Detected</td>
+<td class="p-space-sm">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#ba1a1a]/15 text-error font-bold w-max">
+                  Anthracnose &amp; Stem Rot
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12 pods quarantined</span>
+</div>
+</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase font-semibold text-tertiary-container px-2 py-0.5 rounded bg-tertiary-fixed/80">
+<span class="material-symbols-outlined text-sm">how_to_reg</span>
+                Manual Override (Mateo C.)
+              </span>
+</td>
+<td class="p-space-sm font-medium text-error">Controlled Compost Digester</td>
+<td class="p-space-sm text-right font-mono font-semibold text-primary">89.6%</td>
+</tr>
+<!-- Row 6 -->
+<tr class="bg-surface-container-low hover:bg-surface-container/40 transition-colors">
+<td class="p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-9 rounded overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Vibrant red bird's eye chilies uniformly spread over wooden grading tray in farm facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyrOy1GRh8V63fFfarHFKK1Hpbe_PJfdupkFCmnv6oRATBVZb36ZujkylShQZ3UU6caAb-j4wzQuNpYIa_yenS8f_xlBauejz6iUnAXn1tlcDSJY9LshVHWdKfi51cT2_COCzTbgitpfXmFETQtnDXRwQx0w41d9KXRRi5_BREsEgduY385Vi4q5OhlVp0RXElOiV19DDxQ9yeLOmYsJqVOeU2LISy2YOkAuuhvxM"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-sm font-bold text-primary">Frame #0486</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tray F · Bird's Eye Red</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm font-semibold text-on-surface">70 Detected</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#A63821]/15 text-[#A63821] font-bold">
+                Ripe Export Grade
+              </span>
+</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/50">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+                AI Detected
+              </span>
+</td>
+<td class="p-space-sm font-medium text-on-surface">Supermarket Fresh Pack</td>
+<td class="p-space-sm text-right font-mono font-semibold text-secondary">96.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Meta -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-md mt-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+          AI Autonomous Detections: 408 chilies
+        </span>
+<span class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+          Human Agronomist Adjustments: 20 chilies
+        </span>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-primary">Batch Optical Record Hash: 0x9AF4…B82</span>
+</div>
+</div>
+<!-- Next Steps Workflow Bottom CTA Ribbon -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md p-space-md rounded-lg bg-surface-container-high shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-title-md">arrow_forward</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-primary">Post-Inspection Pipeline</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Verify shipment risk parameters or initiate secondary valorization routes.</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm w-full sm:w-auto">
+<a class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-surface-container-lowest px-space-md py-space-sm rounded font-label-lg text-label-lg text-primary hover:bg-surface-container transition-colors shadow-sm" data-path="risk-assessment" href="#">
+<span class="material-symbols-outlined text-title-md text-error">flip_camera_ios</span>
+        Proceed to Risk Assessment
+      </a>
+<a class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-primary-container px-space-md py-space-sm rounded font-label-lg text-label-lg text-on-primary hover:bg-primary transition-colors shadow-sm" data-path="circular-options" href="#">
+<span class="material-symbols-outlined text-title-md text-secondary-fixed">recycling</span>
+        Explore Circular Handling Options
+      </a>
+</div>
+</div>
+</div></main></div></body></html>
